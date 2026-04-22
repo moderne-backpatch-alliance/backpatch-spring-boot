@@ -118,7 +118,7 @@ public class CassandraAutoConfiguration {
 			ObjectProvider<CqlSessionBuilderCustomizer> builderCustomizers, ObjectProvider<SslBundles> sslBundles) {
 		CqlSessionBuilder builder = CqlSession.builder().withConfigLoader(driverConfigLoader);
 		configureAuthentication(builder, connectionDetails);
-		configureSsl(builder, sslBundles.getIfAvailable());
+		configureSsl(builder, sslBundles.getIfAvailable(), this.properties.getSsl().isVerifyHostname());
 		builder.withKeyspace(this.properties.getKeyspaceName());
 		builderCustomizers.orderedStream().forEach((customizer) -> customizer.customize(builder));
 		return builder;
@@ -131,34 +131,35 @@ public class CassandraAutoConfiguration {
 		}
 	}
 
-	private void configureSsl(CqlSessionBuilder builder, SslBundles sslBundles) {
+	private void configureSsl(CqlSessionBuilder builder, SslBundles sslBundles, boolean verifyHostname) {
 		Ssl properties = this.properties.getSsl();
 		if (properties == null || !properties.isEnabled()) {
 			return;
 		}
 		String bundleName = properties.getBundle();
 		if (!StringUtils.hasLength(bundleName)) {
-			configureDefaultSslContext(builder);
+			configureDefaultSslContext(builder, verifyHostname);
 		}
 		else {
-			configureSsl(builder, sslBundles.getBundle(bundleName));
+			configureSsl(builder, sslBundles.getBundle(bundleName), verifyHostname);
 		}
 	}
 
-	private void configureDefaultSslContext(CqlSessionBuilder builder) {
+	private void configureDefaultSslContext(CqlSessionBuilder builder, boolean verifyHostname) {
 		try {
-			builder.withSslContext(SSLContext.getDefault());
+			builder.withSslEngineFactory(
+					new ProgrammaticSslEngineFactory(SSLContext.getDefault(), null, verifyHostname));
 		}
 		catch (NoSuchAlgorithmException ex) {
 			throw new IllegalStateException("Could not setup SSL default context for Cassandra", ex);
 		}
 	}
 
-	private void configureSsl(CqlSessionBuilder builder, SslBundle sslBundle) {
+	private void configureSsl(CqlSessionBuilder builder, SslBundle sslBundle, boolean verifyHostname) {
 		SslOptions options = sslBundle.getOptions();
 		Assert.state(options.getEnabledProtocols() == null, "SSL protocol options cannot be specified with Cassandra");
-		builder
-			.withSslEngineFactory(new ProgrammaticSslEngineFactory(sslBundle.createSslContext(), options.getCiphers()));
+		builder.withSslEngineFactory(
+				new ProgrammaticSslEngineFactory(sslBundle.createSslContext(), options.getCiphers(), verifyHostname));
 	}
 
 	@Bean(destroyMethod = "")
