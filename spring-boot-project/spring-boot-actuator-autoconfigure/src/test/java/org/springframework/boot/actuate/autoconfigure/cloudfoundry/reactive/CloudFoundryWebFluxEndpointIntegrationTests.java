@@ -59,6 +59,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.util.Base64Utils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.cors.CorsConfiguration;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -149,6 +151,24 @@ class CloudFoundryWebFluxEndpointIntegrationTests {
 						.jsonPath("_links.self.templated").isEqualTo(false).jsonPath("_links.info.href").isNotEmpty()
 						.jsonPath("_links.info.templated").isEqualTo(false).jsonPath("_links.env").doesNotExist()
 						.jsonPath("_links.test").doesNotExist().jsonPath("_links.test-part").doesNotExist()));
+	}
+
+	@Test
+	void unknownEndpointsAreForbidden() {
+		this.contextRunner.run(withWebTestClient(
+				(client) -> client.get().uri("/cfApplication/unknown").exchange().expectStatus().isForbidden()));
+	}
+
+	@Test
+	void applicationEndpointUnderCloudFoundryNamespaceIsNotReachable() {
+		this.contextRunner.withUserConfiguration(ApplicationEndpointConfiguration.class)
+			.run(withWebTestClient((client) -> client.get()
+				.uri("/cfApplication/appsecret")
+				.exchange()
+				.expectStatus()
+				.isForbidden()
+				.expectBody()
+				.isEmpty()));
 	}
 
 	private ContextConsumer<AssertableReactiveWebApplicationContext> withWebTestClient(
@@ -273,6 +293,33 @@ class CloudFoundryWebFluxEndpointIntegrationTests {
 		@Bean
 		TestEnvEndpoint testEnvEndpoint() {
 			return new TestEnvEndpoint();
+		}
+
+	}
+
+	@Configuration(proxyBeanMethods = false)
+	static class ApplicationEndpointConfiguration {
+
+		@Bean
+		ApplicationController applicationController() {
+			return new ApplicationController();
+		}
+
+	}
+
+	/**
+	 * An application controller mapped inside the CloudFoundry namespace. This is the
+	 * shape CVE-2026-22733 exposed: without the catch-all mapping the CloudFoundry
+	 * handler mapping does not claim this path, so it falls through to the application's
+	 * own handler mapping and is served without the CloudFoundry security interceptor
+	 * ever running.
+	 */
+	@RestController
+	static class ApplicationController {
+
+		@GetMapping("/cfApplication/appsecret")
+		Map<String, Object> appSecret() {
+			return Collections.singletonMap("secret", "application-secret-payload");
 		}
 
 	}
