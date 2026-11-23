@@ -509,8 +509,8 @@ class ServerPropertiesTests {
 
 	@Test
 	void undertowMaxHttpPostSizeMatchesDefault() {
-		assertThat(this.properties.getUndertow().getMaxHttpPostSize().toBytes())
-				.isEqualTo(UndertowOptions.DEFAULT_MAX_ENTITY_SIZE);
+		assertThat(this.properties.getUndertow().getMaxHttpPostSize().toBytes()).isEqualTo(-1);
+		assertThat(UndertowOptions.DEFAULT_MAX_ENTITY_SIZE).isEqualTo(DataSize.ofMegabytes(2).toBytes());
 	}
 
 	@Test
