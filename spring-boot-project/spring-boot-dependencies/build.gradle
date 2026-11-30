@@ -425,7 +425,7 @@ bom {
 			]
 		}
 	}
-	library("H2", "2.1.214") {
+	library("H2", "2.1.214.1-backpatch-00001") {
 		group("com.h2database") {
 			modules = [
 				"h2"
@@ -1364,7 +1364,7 @@ bom {
 			]
 		}
 	}
-	library("MySQL", "8.0.33") {
+	library("MySQL", "8.0.33.1-backpatch-00001") {
 		group("com.mysql") {
 			modules = [
 				"mysql-connector-j" {
@@ -1419,7 +1419,7 @@ bom {
 			]
 		}
 	}
-	library("Postgresql", "42.3.8") {
+	library("Postgresql", "42.3.10.1-backpatch-00001") {
 		group("org.postgresql") {
 			modules = [
 				"postgresql"
@@ -1787,7 +1787,7 @@ bom {
 			]
 		}
 	}
-	library("Spring Integration", "5.5.20.1-backpatch-00004") {
+	library("Spring Integration", "5.5.20.1-backpatch-00005") {
 		considerSnapshots()
 		prohibit {
 			versionRange "[6.0.0-M1,)"
