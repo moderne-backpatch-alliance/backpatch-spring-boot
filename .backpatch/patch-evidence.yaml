@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.7.18.1-backpatch-00202
+release: 2.7.18.1-backpatch-00203
 baseline: v2.7.18+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2557,59 +2557,98 @@ fixes:
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-116561
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-116561
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-116600
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-116600
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-116830
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-116830
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-117517
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-117517
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-118028
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118028
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-118233
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118233
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-118436
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118436
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
   - cve: CVE-2026-121649
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121649
     not_applicable_rationale: fixed upstream in 9.0.124, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: New in this release; fixed upstream in 9.0.124, which this release pins.
+    note: Carried from 2.7.18.1-backpatch-00202; fixed upstream in 9.0.124, which this release pins.
+  - cve: CVE-2026-59307
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/b856094e796b5cf90221b450298ac09bcde3cf5f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59307
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/compare/a5a9ada~1...32a23f0
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-jdbc
+    note: New in this release; ported onto 2.7.18; fixed at 5.5.20.1-backpatch-00005 (backpatch-spring-integration@a5a9ada..32a23f0).
+  - cve: CVE-2024-1597
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-1597
+    not_applicable_rationale: fixed upstream in 42.3.9, which this release pins; no commit of ours carries the fix
+    artifacts:
+      - org.postgresql:postgresql
+    note: New in this release; fixed upstream in 42.3.9, which this release pins.
+  - cve: CVE-2026-42198
+    upstream_fix_url: https://github.com/pgjdbc/pgjdbc/commit/c9d41d1332a7426fcef19ff89f2e6b1116429143
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42198
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-pgjdbc/commit/ad804f7
+    basis: adapted
+    artifacts:
+      - org.postgresql:postgresql
+    note: New in this release; ported onto 2.7.18; fixed at 42.3.10.1-backpatch-00001 (backpatch-pgjdbc@ad804f7).
+  - cve: CVE-2023-22102
+    upstream_fix_url: https://github.com/mysql/mysql-connector-j/commit/ff65b322fa1761221489fc74025af6bae1933038
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-22102
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-mysql-connector-j/commit/80a8db5
+    basis: adapted
+    artifacts:
+      - com.mysql:mysql-connector-j
+    note: New in this release; ported onto 2.7.18; fixed at 8.0.33.1-backpatch-00001 (backpatch-mysql-connector-j@80a8db5). This fix removes the `autoDeserialize` connection property, as upstream did in Connector/J 8.2.0, so `autoDeserialize=true` no longer works. If your application sets `autoDeserialize=true` in its JDBC URL or connection properties and reads Java objects stored in BINARY, VARBINARY or BLOB columns with `ResultSet.getObject`, it now gets the column's bytes as a `byte[]` instead of the deserialized object, also for values that are not serialized objects, which it used to get as a `String`; `getObject(column, type)` with such a class now throws an `SQLException` (`Conversion not supported for type ...`). The property is ignored without an error. To keep storing objects this way, deserialize the bytes in your application with a filter that admits only the classes you expect (`ObjectInputFilter` or `jdk.serialFilter`); deserializing them without such a filter reopens the CVE.
+  - cve: CVE-2022-45868
+    upstream_fix_url: https://github.com/h2database/h2database/commit/23ee3d0b973923c135fa01356c8eaed40b895393
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-45868
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-h2database/commit/d94f187
+    basis: adapted
+    artifacts:
+      - com.h2database:h2
+    note: "New in this release; ported onto 2.7.18; fixed at 2.1.214.1-backpatch-00001 (backpatch-h2database@d94f187). The H2 Console administrator password is now accepted only as a salted hash, never as plain text (CVE-2022-45868). `org.h2.tools.Server` run from the command line refuses `-webAdminPassword` with an unsupported-option error. Every other place that sets the password, the `-webAdminPassword` argument of `Server.runTool`, `Server.createWebServer` and `org.h2.tools.Console`, the `webAdminPassword` init parameter of `org.h2.server.web.WebServlet` (which Spring Boot's `spring.h2.console.settings.web-admin-password` sets) and `webAdminPassword` in `.h2.server.properties`, takes only the 128-character hex value that the new `org.h2.server.web.WebServer.encodeAdminPassword(String)` returns for a password of at least 12 characters. If your application, start script or configuration sets a plain admin password in any of these places, the H2 Console no longer starts: it fails with `IllegalArgumentException: Use result of org.h2.server.web.WebServer.encodeAdminPassword(String)`, and `Server` started with `-webAdminPassword` on its command line exits with an error. Generate the hash once with `encodeAdminPassword` and set that value in the servlet init parameter, the Spring Boot property or `.h2.server.properties` instead of the password; on the `Server` command line the option is gone, so move it to `.h2.server.properties` (read through `-properties`) or pass the hash to `Server.runTool` from code."
 tests:
-  commit: 5c687ca35d6597c56a3443f5886e486de1d23aea
+  commit: b7a5d9608fa67bd82d6ff3a02f4ec392a24f5796
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  report: postgresql-42.3.10.1-backpatch-00001-tests.zip
+  report_sha256: b3011619f976a6628ee99fb8da5bcf427eb8ed9e332484b20236b859ee3a6eeb
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-106012 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-116561 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-116600 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-websocket 9.0.124, tested by its project; CVE-2026-116830 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-117517 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-118028 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-118233 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-118436 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project; CVE-2026-121649 carried by the upstream release org.apache.tomcat.embed:tomcat-embed-core 9.0.124, tested by its project
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-42198 carried by moderne-backpatch-alliance/backpatch-pgjdbc at v42.3.10.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2024-1597 carried by the upstream release org.postgresql:postgresql 42.3.9, tested by its project; CVE-2023-22102 carried by moderne-backpatch-alliance/backpatch-mysql-connector-j at v8.0.33.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2022-45868 carried by moderne-backpatch-alliance/backpatch-h2database at v2.1.214.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59307 carried by moderne-backpatch-alliance/backpatch-spring-integration at v5.5.20.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
