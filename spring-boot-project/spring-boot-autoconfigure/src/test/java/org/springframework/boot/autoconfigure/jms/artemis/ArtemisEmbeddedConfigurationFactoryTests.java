@@ -16,6 +16,10 @@
 
 package org.springframework.boot.autoconfigure.jms.artemis;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.List;
 import java.util.Map;
 
@@ -25,6 +29,10 @@ import org.apache.activemq.artemis.core.config.CoreAddressConfiguration;
 import org.apache.activemq.artemis.core.server.JournalType;
 import org.apache.activemq.artemis.core.settings.impl.AddressSettings;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.OS;
+
+import org.springframework.boot.system.ApplicationTemp;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -44,6 +52,26 @@ class ArtemisEmbeddedConfigurationFactoryTests {
 		Configuration configuration = new ArtemisEmbeddedConfigurationFactory(properties).createConfiguration();
 		assertThat(configuration.getJournalDirectory()).startsWith(System.getProperty("java.io.tmpdir"))
 			.endsWith("/journal");
+	}
+
+	@Test
+	void defaultDataDirIsInApplicationTemp() {
+		ArtemisProperties properties = new ArtemisProperties();
+		properties.getEmbedded().setPersistent(true);
+		Configuration configuration = new ArtemisEmbeddedConfigurationFactory(properties).createConfiguration();
+		String dataDirectory = new ApplicationTemp().getDir("artemis-data").getAbsolutePath();
+		assertThat(configuration.getJournalDirectory()).isEqualTo(dataDirectory + "/journal");
+	}
+
+	@Test
+	@DisabledOnOs(OS.WINDOWS)
+	void defaultDataDirIsOnlyAccessibleByItsOwner() throws IOException {
+		ArtemisProperties properties = new ArtemisProperties();
+		properties.getEmbedded().setPersistent(true);
+		Configuration configuration = new ArtemisEmbeddedConfigurationFactory(properties).createConfiguration();
+		File dataDirectory = new File(configuration.getJournalDirectory()).getParentFile();
+		assertThat(Files.getPosixFilePermissions(dataDirectory.toPath()))
+			.isEqualTo(PosixFilePermissions.fromString("rwx------"));
 	}
 
 	@Test
