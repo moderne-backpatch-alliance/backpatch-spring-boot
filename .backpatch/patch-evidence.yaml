@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00130
+release: 2.6.15.1-backpatch-00131
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2293,12 +2293,19 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.retry:spring-retry
-    note: New in this release; ported onto 2.6.15; fixed at 1.3.4.1-backpatch-00002 (backpatch-spring-retry@5be732d).
+    note: Carried from 2.6.15.1-backpatch-00130; ported onto 2.6.15; fixed at 1.3.4.1-backpatch-00002 (backpatch-spring-retry@5be732d).
+  - cve: CVE-2022-1471
+    upstream_fix_url: https://github.com/snakeyaml/snakeyaml/commit/2b8d47c8bcfd402e7a682b7b2674e8d0cb25e522
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-1471
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-snakeyaml/commit/329ace8
+    basis: adapted
+    artifacts:
+      - org.yaml:snakeyaml
+    note: New in this release; ported onto 2.6.15; fixed at 1.33.1-backpatch-00001 (backpatch-snakeyaml@329ace8).
 tests:
-  commit: 7d90535fb78129d453db56b0c8bbd4143a1b7134
+  commit: ea1b9be8bf5eedeb7f911335403e34dea07051be
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-retry-1.3.4.1-backpatch-00002-tests.zip
-  report_sha256: 12b4e13b1f4a08062f80c675be14ad1d4fbd1fcbee99fbfb0d5d14b33f7604ae
+  report: https://backpatch.moderne.io/maven/org/yaml/snakeyaml/1.33.1-backpatch-00001/snakeyaml-1.33.1-backpatch-00001-tests.zip
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41710 carried by moderne-backpatch-alliance/backpatch-spring-retry at v1.3.4.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-1471 carried by moderne-backpatch-alliance/backpatch-snakeyaml at v1.33.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
