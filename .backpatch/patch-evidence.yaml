@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00131
+release: 2.6.15.1-backpatch-00132
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2301,11 +2301,11 @@ fixes:
     basis: adapted
     artifacts:
       - org.yaml:snakeyaml
-    note: New in this release; ported onto 2.6.15; fixed at 1.33.1-backpatch-00001 (backpatch-snakeyaml@329ace8).
+    note: Carried from 2.6.15.1-backpatch-00131; ported onto 2.6.15; fixed at 1.33.1-backpatch-00001 (backpatch-snakeyaml@329ace8).
 tests:
-  commit: ea1b9be8bf5eedeb7f911335403e34dea07051be
+  commit: 005b3295b871280c6ad07604b5ea2eb853c99480
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: https://backpatch.moderne.io/maven/org/yaml/snakeyaml/1.33.1-backpatch-00001/snakeyaml-1.33.1-backpatch-00001-tests.zip
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-1471 carried by moderne-backpatch-alliance/backpatch-snakeyaml at v1.33.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-snakeyaml-1.33: a tooling update of moderne-backpatch-alliance/backpatch-spring-boot at v2.6.15.1-backpatch-00131, whose .backpatch/patch-evidence.yaml says what ran"
