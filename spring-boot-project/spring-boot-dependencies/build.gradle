@@ -2634,7 +2634,7 @@ bom {
 			releaseNotes("https://github.com/pingidentity/ldapsdk/releases/tag/{version}")
 		}
 	}
-	library("Undertow", "2.3.24.Final") {
+	library("Undertow", "2.3.27.Final") {
 		group("io.undertow") {
 			modules = [
 				"undertow-core",
