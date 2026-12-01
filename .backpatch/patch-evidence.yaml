@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00138
+release: 2.6.15.1-backpatch-00139
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2057,11 +2057,18 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
+  - cve: CVE-2026-40973
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/5ceb1a228932e35cc803d1c1fea68f0f984aaa90
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40973
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/1c6884cac866~1...40c6d4a85ade
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot
 tests:
-  commit: ef82e8c3138d7a047e689a3cf8447c90ab1170cd
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00138 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot-autoconfigure:test :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar --rerun-tasks --continue"
+  commit: 40c6d4a85ade01fcdd3206e065479b1d0329a52e
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00139 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot:test :spring-boot-project:spring-boot:jar :spring-boot-project:spring-boot:sourcesJar --rerun-tasks --continue"
   runtime: OpenJDK 1.8 (Docker azul/zulu-openjdk:8), Gradle wrapper of the repository
-  report: spring-boot-autoconfigure-2.6.15.1-backpatch-00138-tests.zip
-  report_sha256: 315b3fc5208a3f2bcaf308659879074967df8857f32fe1465c60754f18429918
+  report: spring-boot-2.6.15.1-backpatch-00139-tests.zip
+  report_sha256: e12c36a3760b0cc951af711ec7c5edda0db4954a0f56b6d7c57b69607b0a394c
   result: pass
-  note: "the full module suites at the tested commit (spring-boot-autoconfigure 3080 tests run), 0 failed, 0 errors, 61 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
+  note: "the full module suites at the tested commit (spring-boot 4127 tests run), 0 failed, 0 errors, 151 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
