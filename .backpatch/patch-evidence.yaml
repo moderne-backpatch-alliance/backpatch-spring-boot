@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00135
+release: 2.6.15.1-backpatch-00136
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2036,11 +2036,18 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-actuator-autoconfigure
+  - cve: CVE-2026-22733
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/01fbede2b27237616e215fe0df7c294ae47bdd73
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22733
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/9005449~1...5a67614
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
 tests:
-  commit: e490c2d195082883ad4c071589ca16b42f1d54b1
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00135 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot-actuator-autoconfigure:test :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --rerun-tasks --continue"
+  commit: 5a676143fb9afb6f899f708c517b3944c61512d8
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00136 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot-actuator-autoconfigure:test :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --rerun-tasks --continue"
   runtime: OpenJDK 1.8 (Docker azul/zulu-openjdk:8), Gradle wrapper of the repository
-  report: spring-boot-actuator-autoconfigure-2.6.15.1-backpatch-00135-tests.zip
-  report_sha256: ca532dbcfd28608bd29201f5481d3759d97dcf6b6ec420dfac07f83f4ff7cfa7
+  report: spring-boot-actuator-autoconfigure-2.6.15.1-backpatch-00136-tests.zip
+  report_sha256: 6738a28258991bb762d01747c58506bcba25b5f06bf9d4651e63c29e67e6ef54
   result: pass
-  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1242 tests run), 0 failed, 0 errors, 0 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
+  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1251 tests run), 0 failed, 0 errors, 0 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
