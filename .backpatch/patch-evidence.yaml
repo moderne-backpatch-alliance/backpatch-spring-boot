@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00132
+release: 2.6.15.1-backpatch-00133
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2302,10 +2302,19 @@ fixes:
     artifacts:
       - org.yaml:snakeyaml
     note: Carried from 2.6.15.1-backpatch-00131; ported onto 2.6.15; fixed at 1.33.1-backpatch-00001 (backpatch-snakeyaml@329ace8).
+  - cve: CVE-2023-32697
+    upstream_fix_url: https://github.com/xerial/sqlite-jdbc/commit/edb4b8adc2447bc04e05b9b908195a4bc7926242
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-32697
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-sqlite-jdbc/commit/932246d
+    basis: adapted
+    artifacts:
+      - org.xerial:sqlite-jdbc
+    note: New in this release; ported onto 2.6.15; fixed at 3.36.0.3.1-backpatch-00001 (backpatch-sqlite-jdbc@932246d).
 tests:
-  commit: 005b3295b871280c6ad07604b5ea2eb853c99480
+  commit: 6a2ad9c2089f88d14ab92f4bfb378efea311abc1
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  report: sqlite-jdbc-3.36.0.3.1-backpatch-00001-tests.zip
+  report_sha256: bc6c6af38f643bbbaf7b1d2833d6e2987755d1088aa7507aa454a50171879ab7
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-snakeyaml-1.33: a tooling update of moderne-backpatch-alliance/backpatch-spring-boot at v2.6.15.1-backpatch-00131, whose .backpatch/patch-evidence.yaml says what ran"
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2023-32697 carried by moderne-backpatch-alliance/backpatch-sqlite-jdbc at v3.36.0.3.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
