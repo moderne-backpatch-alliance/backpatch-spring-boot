@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00133
+release: 2.6.15.1-backpatch-00134
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -10,716 +10,597 @@ fixes:
     basis: original
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00001; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00001 (backpatch-spring-framework@0b5fbdb..c647e92).
   - cve: CVE-2024-38808
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38808
     not_applicable_rationale: fixed upstream in 5.3.39, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00001; fixed upstream in 5.3.39, which this release pins.
   - cve: CVE-2024-22243
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22243
     not_applicable_rationale: fixed upstream in 5.3.32, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00001; fixed upstream in 5.3.32, which this release pins.
   - cve: CVE-2024-22259
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22259
     not_applicable_rationale: fixed upstream in 5.3.33, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00001; fixed upstream in 5.3.33, which this release pins.
   - cve: CVE-2024-22262
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22262
     not_applicable_rationale: fixed upstream in 5.3.34, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00001; fixed upstream in 5.3.34, which this release pins.
   - cve: CVE-2024-38809
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38809
     not_applicable_rationale: fixed upstream in 5.3.38, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00001; fixed upstream in 5.3.38, which this release pins.
   - cve: CVE-2024-50379
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-50379
     not_applicable_rationale: fixed upstream in 9.0.98, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.98, which this release pins.
   - cve: CVE-2024-56337
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-56337
     not_applicable_rationale: fixed upstream in 9.0.98, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.98, which this release pins.
   - cve: CVE-2025-24813
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-24813
     not_applicable_rationale: fixed upstream in 9.0.99, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.99, which this release pins.
   - cve: CVE-2025-55754
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-55754
     not_applicable_rationale: fixed upstream in 9.0.109, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.109, which this release pins.
   - cve: CVE-2025-31651
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-31651
     not_applicable_rationale: fixed upstream in 9.0.104, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.104, which this release pins.
   - cve: CVE-2026-41293
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41293
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2026-43512
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43512
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2026-65905
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-65905
     not_applicable_rationale: fixed upstream in 9.0.121, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.121, which this release pins.
   - cve: CVE-2025-66614
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-66614
     not_applicable_rationale: fixed upstream in 9.0.113, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.113, which this release pins.
   - cve: CVE-2026-43515
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43515
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2026-65182
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-65182
     not_applicable_rationale: fixed upstream in 9.0.121, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.121, which this release pins.
   - cve: CVE-2026-68525
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68525
     not_applicable_rationale: fixed upstream in 9.0.121, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.121, which this release pins.
   - cve: CVE-2025-49124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-49124
     not_applicable_rationale: fixed upstream in 9.0.106, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.106, which this release pins.
   - cve: CVE-2024-24549
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-24549
     not_applicable_rationale: fixed upstream in 9.0.86, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.86, which this release pins.
   - cve: CVE-2024-34750
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-34750
     not_applicable_rationale: fixed upstream in 9.0.90, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.90, which this release pins.
   - cve: CVE-2024-38286
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38286
     not_applicable_rationale: fixed upstream in 9.0.90, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.90, which this release pins.
   - cve: CVE-2025-31650
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-31650
     not_applicable_rationale: fixed upstream in 9.0.104, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.104, which this release pins.
   - cve: CVE-2025-48988
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-48988
     not_applicable_rationale: fixed upstream in 9.0.106, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.106, which this release pins.
   - cve: CVE-2025-48989
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-48989
     not_applicable_rationale: fixed upstream in 9.0.108, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.108, which this release pins.
   - cve: CVE-2025-49125
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-49125
     not_applicable_rationale: fixed upstream in 9.0.106, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.106, which this release pins.
   - cve: CVE-2025-52434
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52434
     not_applicable_rationale: fixed upstream in 9.0.107, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.107, which this release pins.
   - cve: CVE-2025-52520
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52520
     not_applicable_rationale: fixed upstream in 9.0.107, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.107, which this release pins.
   - cve: CVE-2025-53506
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-53506
     not_applicable_rationale: fixed upstream in 9.0.107, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.107, which this release pins.
   - cve: CVE-2025-55752
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-55752
     not_applicable_rationale: fixed upstream in 9.0.109, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.109, which this release pins.
   - cve: CVE-2026-24734
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-24734
     not_applicable_rationale: fixed upstream in 9.0.115, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.115, which this release pins.
   - cve: CVE-2026-24880
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-24880
     not_applicable_rationale: fixed upstream in 9.0.116, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.116, which this release pins.
   - cve: CVE-2026-34483
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34483
     not_applicable_rationale: fixed upstream in 9.0.116, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.116, which this release pins.
   - cve: CVE-2026-34487
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34487
     not_applicable_rationale: fixed upstream in 9.0.117, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.117, which this release pins.
   - cve: CVE-2026-41284
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41284
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2026-43513
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43513
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2025-46701
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-46701
     not_applicable_rationale: fixed upstream in 9.0.105, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.105, which this release pins.
   - cve: CVE-2026-42498
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42498
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2025-55668
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-55668
     not_applicable_rationale: fixed upstream in 9.0.106, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.106, which this release pins.
   - cve: CVE-2024-23672
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-23672
     not_applicable_rationale: fixed upstream in 9.0.86, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.86, which this release pins.
   - cve: CVE-2026-25854
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-25854
     not_applicable_rationale: fixed upstream in 9.0.116, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.116, which this release pins.
   - cve: CVE-2023-41080
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-41080
     not_applicable_rationale: fixed upstream in 9.0.80, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.80, which this release pins.
   - cve: CVE-2023-42795
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-42795
     not_applicable_rationale: fixed upstream in 9.0.81, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.81, which this release pins.
   - cve: CVE-2023-44487
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-44487
     not_applicable_rationale: fixed upstream in 9.0.81, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.81, which this release pins.
   - cve: CVE-2023-45648
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-45648
     not_applicable_rationale: fixed upstream in 9.0.81, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.81, which this release pins.
   - cve: CVE-2023-46589
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-46589
     not_applicable_rationale: fixed upstream in 9.0.83, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.83, which this release pins.
   - cve: CVE-2025-61795
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-61795
     not_applicable_rationale: fixed upstream in 9.0.110, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.110, which this release pins.
   - cve: CVE-2026-43514
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-43514
     not_applicable_rationale: fixed upstream in 9.0.118, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.118, which this release pins.
   - cve: CVE-2026-53404
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-53404
     not_applicable_rationale: fixed upstream in 9.0.119, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.119, which this release pins.
   - cve: CVE-2026-55276
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55276
     not_applicable_rationale: fixed upstream in 9.0.119, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.119, which this release pins.
   - cve: CVE-2026-55956
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55956
     not_applicable_rationale: fixed upstream in 9.0.119, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.119, which this release pins.
   - cve: CVE-2026-55957
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55957
     not_applicable_rationale: fixed upstream in 9.0.101, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00002; fixed upstream in 9.0.101, which this release pins.
   - cve: CVE-2026-45674
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45674
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-resolver-dns
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-47691
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47691
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-resolver-dns
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-42581
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42581
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42579
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42579
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-dns
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42584
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42584
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-44249
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44249
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2025-24970
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-24970
     not_applicable_rationale: fixed upstream in 4.1.118.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.118.Final, which this release pins.
   - cve: CVE-2025-55163
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-55163
     not_applicable_rationale: fixed upstream in 4.1.124.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.124.Final, which this release pins.
   - cve: CVE-2025-58056
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-58056
     not_applicable_rationale: fixed upstream in 4.1.125.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.125.Final, which this release pins.
   - cve: CVE-2025-58057
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-58057
     not_applicable_rationale: fixed upstream in 4.1.125.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.125.Final, which this release pins.
   - cve: CVE-2026-33870
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-33870
     not_applicable_rationale: fixed upstream in 4.1.132.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.132.Final, which this release pins.
   - cve: CVE-2026-33871
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-33871
     not_applicable_rationale: fixed upstream in 4.1.132.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.132.Final, which this release pins.
   - cve: CVE-2026-42578
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42578
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-proxy
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42583
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42583
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42585
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42585
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42587
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42587
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-45416
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45416
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-48043
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-48043
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-50010
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50010
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-55831
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55831
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-55833
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55833
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-56745
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56745
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-56819
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56819
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59898
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59898
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59899
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59899
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59901
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59901
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-45673
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45673
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-resolver-dns
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2025-67735
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-67735
     not_applicable_rationale: fixed upstream in 4.1.129.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.129.Final, which this release pins.
   - cve: CVE-2026-42580
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42580
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-56746
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56746
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59903
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59903
     not_applicable_rationale: fixed upstream in 4.1.137.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.137.Final, which this release pins.
   - cve: CVE-2026-59921
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59921
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-73508
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-73508
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-dns
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-44893
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44893
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-haproxy
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-48059
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-48059
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-haproxy
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-55851
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-55851
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-haproxy
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59919
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59919
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-haproxy
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2024-29025
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-29025
     not_applicable_rationale: fixed upstream in 4.1.108.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.108.Final, which this release pins.
   - cve: CVE-2026-41417
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41417
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-50020
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50020
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-47244
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47244
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-50560
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50560
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-59900
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59900
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: GHSA-xpw8-rcwv-8f8p
     advisory_url: https://github.com/advisories/GHSA-xpw8-rcwv-8f8p
     not_applicable_rationale: fixed upstream in 4.1.100.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.100.Final, which this release pins.
   - cve: CVE-2026-44248
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44248
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-mqtt
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-42586
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42586
     not_applicable_rationale: fixed upstream in 4.1.133.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.133.Final, which this release pins.
   - cve: CVE-2026-44250
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44250
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-44890
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44890
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-48006
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-48006
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-50011
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50011
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-56818
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56818
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2025-59419
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-59419
     not_applicable_rationale: fixed upstream in 4.1.128.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-smtp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.128.Final, which this release pins.
   - cve: CVE-2026-44891
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44891
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-stomp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-59920
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59920
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-stomp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-56817
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56817
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-xml
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-73507
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-73507
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-xml
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2024-47535
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-47535
     not_applicable_rationale: fixed upstream in 4.1.115.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-common
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.115.Final, which this release pins.
   - cve: CVE-2025-25193
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-25193
     not_applicable_rationale: fixed upstream in 4.1.118.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-common
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.118.Final, which this release pins.
   - cve: CVE-2023-34462
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34462
     not_applicable_rationale: fixed upstream in 4.1.94.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.94.Final, which this release pins.
   - cve: CVE-2026-75595
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75595
     not_applicable_rationale: fixed upstream in 4.1.137.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.137.Final, which this release pins.
   - cve: CVE-2026-75596
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75596
     not_applicable_rationale: fixed upstream in 4.1.137.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.137.Final, which this release pins.
   - cve: CVE-2026-56820
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56820
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-ssl-ocsp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-56821
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56821
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-ssl-ocsp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-56822
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-56822
     not_applicable_rationale: fixed upstream in 4.1.136.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-ssl-ocsp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.136.Final, which this release pins.
   - cve: CVE-2026-45536
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45536
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-transport-native-epoll
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-46340
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-46340
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-transport-sctp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.135.Final, which this release pins.
   - cve: CVE-2026-59902
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59902
     not_applicable_rationale: fixed upstream in 4.1.137.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-transport-sctp
-    note: Carried from 2.6.15.1-backpatch-00003; fixed upstream in 4.1.137.Final, which this release pins.
   - cve: CVE-2024-38816
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/d86bf8b2056429edf5494456cffcb2b243331c49
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38816
@@ -728,7 +609,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00004; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00002 (backpatch-spring-framework@0527163).
   - cve: CVE-2024-38819
     upstream_fix_url: https://github.com/advisories/GHSA-g5vr-rgqm-vf78
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38819
@@ -737,7 +617,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00005; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00003 (backpatch-spring-framework@9df5e90..0544754).
   - cve: CVE-2026-41838
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/a42a6e0c6ac64eb18954729ca5e3fe64b05a39b5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41838
@@ -745,7 +624,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-websocket
-    note: Carried from 2.6.15.1-backpatch-00006; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00005 (backpatch-spring-framework@64f7330).
   - cve: CVE-2026-41842
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/8d51f47357e4830076b9630ffc8bfbb2a2831260
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41842
@@ -754,55 +632,46 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00007; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00006 (backpatch-spring-framework@ba5eba0..26b3074).
   - cve: CVE-2024-9823
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-9823
     not_applicable_rationale: fixed upstream in 9.4.54.v20240208, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-servlets
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.54.v20240208, which this release pins.
   - cve: CVE-2024-13009
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-13009
     not_applicable_rationale: fixed upstream in 9.4.57.v20241219, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-server
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.57.v20241219, which this release pins.
   - cve: CVE-2024-8184
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-8184
     not_applicable_rationale: fixed upstream in 9.4.56.v20240826, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-server
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.56.v20240826, which this release pins.
   - cve: CVE-2024-22201
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-22201
     not_applicable_rationale: fixed upstream in 9.4.54.v20240208, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty.http2:http2-common
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.54.v20240208, which this release pins.
   - cve: CVE-2023-36478
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-36478
     not_applicable_rationale: fixed upstream in 9.4.53.v20231009, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty.http2:http2-hpack
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.53.v20231009, which this release pins.
   - cve: CVE-2023-40167
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-40167
     not_applicable_rationale: fixed upstream in 9.4.52.v20230823, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-http
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.52.v20230823, which this release pins.
   - cve: CVE-2023-41900
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-41900
     not_applicable_rationale: fixed upstream in 9.4.52.v20230823, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-openid
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.52.v20230823, which this release pins.
   - cve: GHSA-58qw-p7qm-5rvh
     advisory_url: https://github.com/advisories/GHSA-58qw-p7qm-5rvh
     not_applicable_rationale: fixed upstream in 9.4.52.v20230823, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty:jetty-xml
-    note: Carried from 2.6.15.1-backpatch-00008; fixed upstream in 9.4.52.v20230823, which this release pins.
   - cve: CVE-2026-10050
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/4bcdbc7db387ce9e20e2c7571a7250280466221d
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-10050
@@ -810,7 +679,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty:jetty-security
-    note: Carried from 2.6.15.1-backpatch-00009; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00002 (backpatch-jetty.project@5e1d893).
   - cve: CVE-2026-0603
     upstream_fix_url: https://github.com/hibernate/hibernate-orm/compare/02f06415bb73e21576eb68087977a677cc7c79f4...6f4aae562b6eec9466959fa7a6dcfd34b57cf7d0
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-0603
@@ -818,26 +686,22 @@ fixes:
     basis: backport
     artifacts:
       - org.hibernate:hibernate-core
-    note: Carried from 2.6.15.1-backpatch-00009; ported onto 2.6.15; fixed at 5.6.15.Final-backpatch-00001 (backpatch-hibernate-orm@425482e..ffd9df6).
   - cve: CVE-2025-5115
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-5115
     not_applicable_rationale: fixed upstream in 9.4.58.v20250814, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.eclipse.jetty.http2:http2-common
-    note: Carried from 2.6.15.1-backpatch-00009; fixed upstream in 9.4.58.v20250814, which this release pins.
   - cve: CVE-2023-6378
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-6378
     not_applicable_rationale: fixed upstream in 1.2.13, which this release pins; no commit of ours carries the fix
     artifacts:
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00010; fixed upstream in 1.2.13, which this release pins.
   - cve: CVE-2023-6481
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-6481
     not_applicable_rationale: fixed upstream in 1.2.13, which this release pins; no commit of ours carries the fix
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00010; fixed upstream in 1.2.13, which this release pins.
   - cve: CVE-2024-12801
     upstream_fix_url: https://github.com/qos-ch/logback/commit/2863a4974a3649b5b00d4a529ee6ff2063470f35
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-12801
@@ -845,7 +709,6 @@ fixes:
     basis: backport
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00010; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00001 (backpatch-logback@72dbf41).
   - cve: CVE-2025-11226
     upstream_fix_url: https://github.com/qos-ch/logback/commit/e3aa0f440cf7a3b98f16fbb21bcea83f72be71e6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11226
@@ -853,7 +716,6 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00011; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00002 (backpatch-logback@8c3076c).
   - cve: CVE-2026-34480
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/4f5014229825d8be977662e0743205bb8a67f989
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34480
@@ -861,7 +723,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: Carried from 2.6.15.1-backpatch-00012; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00001 (backpatch-logging-log4j2@535753d).
   - cve: CVE-2026-41848
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/b294371a46ec98bbc6c620c04567169b10675cb3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41848
@@ -869,7 +730,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-core
-    note: Carried from 2.6.15.1-backpatch-00013; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00007 (backpatch-spring-framework@a0c8ebb..f5b59f7).
   - cve: CVE-2026-41849
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41849
     patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/a533038~1...ffdf53f
@@ -877,7 +737,6 @@ fixes:
     basis: original
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00014; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00008 (backpatch-spring-framework@a533038..ffdf53f).
   - cve: CVE-2026-41850
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/76a36dfd707cddbe7118a81c2e055b36501d2cff
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41850
@@ -885,7 +744,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00014; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00008 (backpatch-spring-framework@a533038..ffdf53f).
   - cve: CVE-2026-41851
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/ec89834fa8f633b173de094be257b9dde37a0fc8
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41851
@@ -893,7 +751,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00014; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00008 (backpatch-spring-framework@a533038..ffdf53f).
   - cve: CVE-2026-41844
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/3aaec987651cf82fd4ed7e0ed9b3deddcdf58853
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41844
@@ -902,7 +759,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00015; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00010 (backpatch-spring-framework@1e9a02b..54183d2).
   - cve: CVE-2026-41846
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/1829b42b9c45e780c268dd17863d9198d62154d3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41846
@@ -910,7 +766,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00016; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00012 (backpatch-spring-framework@f75ea09).
   - cve: CVE-2026-54513
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/01d1692c8d0ed03e51a0e3c4f8a9e6908e4931e5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54513
@@ -918,7 +773,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00017; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00003 (backpatch-jackson-databind@c3a8387).
   - cve: CVE-2026-54512
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/01d1692c8d0ed03e51a0e3c4f8a9e6908e4931e5...26a8c70bd42949ad72fbd9608e9f060ce661cb11
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54512
@@ -926,7 +780,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00018; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00004 (backpatch-jackson-databind@dc49d7c).
   - cve: CVE-2026-50193
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/396af5f23409cd1cde542d59e2b73134678674ea...a1fa4ae4ecf5cee16da465985f135f3e81816f8c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50193
@@ -934,7 +787,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00019; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00005 (backpatch-jackson-databind@845e792).
   - cve: CVE-2026-54514
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/5622b802fa6e4c3a8cba9354d6fb0f540cec170a...1f5a1037b1e9e05920e755cb35f198bcd46667e4
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54514
@@ -942,7 +794,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00020; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00006 (backpatch-jackson-databind@19b3144).
   - cve: CVE-2026-54515
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/bc1613c765704703ec7385e314fa8b19448e1ddd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54515
@@ -950,7 +801,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00021; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00007 (backpatch-jackson-databind@d3d76f1).
   - cve: CVE-2026-5795
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/332d14d013c1b13db875a822f52a503c48a6ab03
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-5795
@@ -958,7 +808,6 @@ fixes:
     basis: backport
     artifacts:
       - org.eclipse.jetty:jetty-jaspi
-    note: Carried from 2.6.15.1-backpatch-00022; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00004 (backpatch-jetty.project@c6a2e1e).
   - cve: CVE-2026-40999
     upstream_fix_url: https://github.com/spring-projects/spring-ws/commit/5121a4e545803c4925e63c4ed015391be2605ba5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40999
@@ -966,7 +815,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.ws:spring-ws-core
-    note: Carried from 2.6.15.1-backpatch-00023; ported onto 2.6.15; fixed at 3.1.8.1-backpatch-00001 (backpatch-spring-ws@5a095c3..ea2b75e).
   - cve: CVE-2026-40998
     upstream_fix_url: https://github.com/spring-projects/spring-ws/commit/eb8d66c0995d1e1dd5bfcfb657c8c9de21266d97
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40998
@@ -974,7 +822,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.ws:spring-xml
-    note: Carried from 2.6.15.1-backpatch-00024; ported onto 2.6.15; fixed at 3.1.8.1-backpatch-00002 (backpatch-spring-ws@7bb9494).
   - cve: CVE-2025-22227
     upstream_fix_url: https://github.com/reactor/reactor-netty/commit/8d882ffab7c4fa73dd03d3a3e35d2336dc865e52
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22227
@@ -982,19 +829,16 @@ fixes:
     basis: backport
     artifacts:
       - io.projectreactor.netty:reactor-netty-http
-    note: Carried from 2.6.15.1-backpatch-00025; ported onto 2.6.15; fixed at 1.0.48.1-backpatch-00001 (backpatch-reactor-netty@fa4fd4a..e6c0969).
   - cve: CVE-2023-34054
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34054
     not_applicable_rationale: fixed upstream in 1.0.39, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.projectreactor.netty:reactor-netty-core
-    note: Carried from 2.6.15.1-backpatch-00025; fixed upstream in 1.0.39, which this release pins.
   - cve: CVE-2023-34062
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34062
     not_applicable_rationale: fixed upstream in 1.0.39, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.projectreactor.netty:reactor-netty-http
-    note: Carried from 2.6.15.1-backpatch-00025; fixed upstream in 1.0.39, which this release pins.
   - cve: CVE-2023-3894
     upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-text/commit/5dd5f740aedcf37adad7ffece460e75e54abb0ed
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-3894
@@ -1002,7 +846,6 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.dataformat:jackson-dataformat-toml
-    note: Carried from 2.6.15.1-backpatch-00026; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00008 (backpatch-jackson-dataformats-text@a127de5).
   - cve: CVE-2026-34479
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/25043cfad1bac2e43ebc4638450cbb73c51451c4
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34479
@@ -1010,7 +853,6 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: Carried from 2.6.15.1-backpatch-00027; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00002 (backpatch-logging-log4j2@f0cb714).
   - cve: CVE-2026-34481
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/2c4dd1db372c59ad73aca88e281635fe30072268
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34481
@@ -1018,7 +860,6 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.logging.log4j:log4j-layout-template-json
-    note: Carried from 2.6.15.1-backpatch-00028; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00003 (backpatch-logging-log4j2@cb1ef49).
   - cve: CVE-2026-41715
     upstream_fix_url: https://github.com/reactor/reactor-netty/commit/e7ef551eead84ba465324531683fafa03ab96ee9
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41715
@@ -1026,7 +867,6 @@ fixes:
     basis: backport
     artifacts:
       - io.projectreactor.netty:reactor-netty-http
-    note: Carried from 2.6.15.1-backpatch-00029; ported onto 2.6.15; fixed at 1.0.48.1-backpatch-00002 (backpatch-reactor-netty@82062d9..948035b).
   - cve: CVE-2026-40994
     upstream_fix_url: https://github.com/spring-projects/spring-ws/commit/9f1cea1d6fa14f082e0e7da195f76ccccf87682e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40994
@@ -1034,7 +874,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.ws:spring-ws-security
-    note: Carried from 2.6.15.1-backpatch-00030; ported onto 2.6.15; fixed at 3.1.8.1-backpatch-00003 (backpatch-spring-ws@5ceca63).
   - cve: CVE-2026-47892
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/07cbd482a0006d42eef61cede2b8a125c2b2a748
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47892
@@ -1042,7 +881,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-webflux
-    note: Carried from 2.6.15.1-backpatch-00031; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00013 (backpatch-spring-framework@8244f32).
   - cve: CVE-2026-47884
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/692dbc9160de3b5de50ccedeee014716d0cedb7b
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47884
@@ -1050,7 +888,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00032; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00014 (backpatch-spring-framework@b3bfd95..e777020).
   - cve: CVE-2026-41855
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/ee4e79002bda440f76740099a7e9b225e7f727ab
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41855
@@ -1058,7 +895,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-jms
-    note: Carried from 2.6.15.1-backpatch-00033; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00015 (backpatch-spring-framework@59c04e0).
   - cve: CVE-2026-91776
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2870d1d6dc1b7e1c07ee11dd5b04ab71cddbb577
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-91776
@@ -1066,7 +902,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00034; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00010 (backpatch-jackson-databind@09f5955).
   - cve: CVE-2025-41249
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/6d710d482a6785b069e35022e81758953afc21ff
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41249
@@ -1075,7 +910,6 @@ fixes:
     artifacts:
       - org.springframework:spring-core
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00035; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00016 (backpatch-spring-framework@eb7bfd5).
   - cve: CVE-2026-22740
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/b338fdd99dd87974870f90ababb39fcb8727e1b4
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22740
@@ -1084,7 +918,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00035; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00016 (backpatch-spring-framework@eb7bfd5).
   - cve: CVE-2026-41845
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/86d99790dbaa8ce6bb1087ef92844d0abfdab015
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41845
@@ -1093,7 +926,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webmvc
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00035; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00016 (backpatch-spring-framework@eb7bfd5).
   - cve: CVE-2026-91777
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/37ad9b81712cbb9fb62c2d2c1813593252a24b67
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-91777
@@ -1101,7 +933,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00036; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00011 (backpatch-jackson-databind@c717b9a).
   - cve: CVE-2026-41731
     upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/bd3cca108d88efd8e669f91b6628198359072472
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41731
@@ -1109,7 +940,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: Carried from 2.6.15.1-backpatch-00037; ported onto 2.6.15; fixed at 2.8.11.1-backpatch-00001 (backpatch-spring-kafka@23c1787).
   - cve: CVE-2023-34040
     upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/25ac793a78725e2ca4a3a2888a1506a4bfcf0c9d
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34040
@@ -1117,7 +947,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: Carried from 2.6.15.1-backpatch-00038; ported onto 2.6.15; fixed at 2.8.11.1-backpatch-00002 (backpatch-spring-kafka@53aef17..0e2a60a).
   - cve: CVE-2026-41726
     upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/52754050db74d67b97711528c163bbe57978501d
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41726
@@ -1125,7 +954,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: Carried from 2.6.15.1-backpatch-00039; ported onto 2.6.15; fixed at 2.8.11.1-backpatch-00003 (backpatch-spring-kafka@44a50e4).
   - cve: CVE-2026-41727
     upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/fb8f16c4d9380b40667e9fb93e54adbed693b465
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41727
@@ -1133,7 +961,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: Carried from 2.6.15.1-backpatch-00040; ported onto 2.6.15; fixed at 2.8.11.1-backpatch-00004 (backpatch-spring-kafka@aed19fc).
   - cve: CVE-2026-59278
     upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/91b997e19ee60d3fc83b2b9f605f0e27ff262350
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59278
@@ -1141,7 +968,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: Carried from 2.6.15.1-backpatch-00041; ported onto 2.6.15; fixed at 2.8.11.1-backpatch-00005 (backpatch-spring-kafka@9c243dc).
   - cve: CVE-2026-40987
     upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/82ac6f3b6891f2e855bf71d90f7daf9abd339689
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40987
@@ -1149,7 +975,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.integration:spring-integration-file
-    note: Carried from 2.6.15.1-backpatch-00042; ported onto 2.6.15; fixed at 5.5.20.1-backpatch-00001 (backpatch-spring-integration@20b75d3).
   - cve: GHSA-h383-gmxw-35v2
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/25043cfad1bac2e43ebc4638450cbb73c51451c4
     advisory_url: https://github.com/advisories/GHSA-h383-gmxw-35v2
@@ -1157,7 +982,6 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: Carried from 2.6.15.1-backpatch-00043; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00004 (backpatch-logging-log4j2@f0cb714..faa7549).
   - cve: CVE-2026-59889
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/d627a8a86fcb062429282f79f3f256f181ed2c7b
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59889
@@ -1165,7 +989,6 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00044; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00012 (backpatch-jackson-databind@88e3e55).
   - cve: CVE-2025-52999
     upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/54f78a9cff5e3bace1cf8042ac1b4c3785dc9f5e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52999
@@ -1174,7 +997,6 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
-    note: Carried from 2.6.15.1-backpatch-00044; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00012 (backpatch-jackson-core@5cb243d).
   - cve: GHSA-r7wm-3cxj-wff9
     upstream_fix_url: https://github.com/FasterXML/jackson-core/pull/1611
     advisory_url: https://github.com/advisories/GHSA-r7wm-3cxj-wff9
@@ -1183,7 +1005,6 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
-    note: Carried from 2.6.15.1-backpatch-00044; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00012 (backpatch-jackson-core@5cb243d).
   - cve: CVE-2026-89425
     upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/211cf2c5d91abbec38067f37efc1363cd4e88ee3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-89425
@@ -1192,7 +1013,6 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
-    note: Carried from 2.6.15.1-backpatch-00044; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00012 (backpatch-jackson-core@5cb243d).
   - cve: CVE-2026-68494
     upstream_fix_url: https://github.com/FasterXML/jackson-core/pull/1611
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68494
@@ -1201,253 +1021,211 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
-    note: Carried from 2.6.15.1-backpatch-00044; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00012 (backpatch-jackson-core@5cb243d).
   - cve: CVE-2026-89044
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-89044
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93488
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93488
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93491
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93491
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93492
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93492
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93493
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93493
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-ssl-ocsp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93494
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93494
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-stomp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93558
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93558
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93560
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93560
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-stomp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93562
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93562
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93563
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93563
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-smtp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93564
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93564
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-haproxy
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93565
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93565
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93566
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93566
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93567
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93567
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93568
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93568
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93569
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93569
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93572
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93572
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-redis
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93573
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93573
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93574
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93574
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93575
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93575
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-mqtt
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93576
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93576
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-smtp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93578
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93578
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-handler-ssl-ocsp
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-93579
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93579
     not_applicable_rationale: fixed upstream in 4.1.138.Final, which this release pins; no commit of ours carries the fix
     artifacts:
       - io.netty:netty-codec-http2
-    note: Carried from 2.6.15.1-backpatch-00045; fixed upstream in 4.1.138.Final, which this release pins.
   - cve: CVE-2026-101296
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101296
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-101356
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101356
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-73581
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-73581
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-74048
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-74048
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-74049
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-74049
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-jasper
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-75973
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75973
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-76183
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-76183
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-77756
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77756
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-77762
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77762
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-77791
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77791
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-78383
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78383
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-78437
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78437
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-79677
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-79677
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-80353
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-80353
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-86350
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-86350
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-87022
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-87022
     not_applicable_rationale: fixed upstream in 9.0.122, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-websocket
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.122, which this release pins.
   - cve: CVE-2026-88041
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-88041
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-93446
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-93446
     not_applicable_rationale: fixed upstream in 9.0.123, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
-    note: Carried from 2.6.15.1-backpatch-00046; fixed upstream in 9.0.123, which this release pins.
   - cve: CVE-2026-68497
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/a99b7e74c8928f43f6975773a8c862c8316178bd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68497
@@ -1455,7 +1233,6 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00047; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00013 (backpatch-jackson-databind@964de55).
   - cve: CVE-2026-47864
     upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/0b9994bb8c674dbf714087dae9c216602d0b8ade
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47864
@@ -1463,7 +1240,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.integration:spring-integration-http
-    note: Carried from 2.6.15.1-backpatch-00048; ported onto 2.6.15; fixed at 5.5.20.1-backpatch-00002 (backpatch-spring-integration@a6ff930).
   - cve: CVE-2026-59324
     upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/67e8f53f7ddaa29302089c002a869d18e326029d
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59324
@@ -1471,7 +1247,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.integration:spring-integration-core
-    note: Carried from 2.6.15.1-backpatch-00049; ported onto 2.6.15; fixed at 5.5.20.1-backpatch-00003 (backpatch-spring-integration@e474151).
   - cve: CVE-2026-18401
     upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/b0c428e6f993e1b5ece5c1c3cb2523e887cd52cf
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18401
@@ -1480,7 +1255,6 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
-    note: Carried from 2.6.15.1-backpatch-00050; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00014 (backpatch-jackson-core@58bfacd).
   - cve: CVE-2026-13006
     upstream_fix_url: https://github.com/qos-ch/logback/commit/a1899674579c67711a4fff6bdc569f4bfb25ead5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-13006
@@ -1488,7 +1262,6 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00051; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00003 (backpatch-logback@624061b).
   - cve: CVE-2025-11143
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/89d2ac7c7792e51cd4b5b633f249fc4c32e5c67b
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11143
@@ -1498,7 +1271,6 @@ fixes:
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-util
       - org.eclipse.jetty:jetty-client
-    note: Carried from 2.6.15.1-backpatch-00052; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00005 (backpatch-jetty.project@42c95fb).
   - cve: CVE-2026-2332
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/ff9eb742492d6dc3191bcd49668b1bce1e620d57
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-2332
@@ -1507,7 +1279,6 @@ fixes:
     artifacts:
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-client
-    note: Carried from 2.6.15.1-backpatch-00053; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00006 (backpatch-jetty.project@b136d35).
   - cve: CVE-2026-22735
     upstream_fix_url: https://github.com/advisories/GHSA-6hcq-hmm3-jj3c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22735
@@ -1516,7 +1287,6 @@ fixes:
     artifacts:
       - org.springframework:spring-web
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00054; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00017 (backpatch-spring-framework@528428e).
   - cve: CVE-2026-59313
     upstream_fix_url: https://github.com/advisories/GHSA-cqhh-73qg-8434
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59313
@@ -1525,7 +1295,6 @@ fixes:
     artifacts:
       - org.springframework:spring-web
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00055; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00018 (backpatch-spring-framework@1a711cc).
   - cve: CVE-2026-47893
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/dadd474d214de7a39d7c025a807e4434c3584832
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47893
@@ -1533,7 +1302,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-webflux
-    note: Carried from 2.6.15.1-backpatch-00056; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00019 (backpatch-spring-framework@461669d).
   - cve: CVE-2026-47891
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/73f5ddddcd4278580c9c879b2effdac29aa3bff5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47891
@@ -1541,7 +1309,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00057; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00020 (backpatch-spring-framework@efd94fe).
   - cve: CVE-2026-59282
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/d186b381b989da493225b79629ef74ffb02bb3ab
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59282
@@ -1549,7 +1316,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-beans
-    note: Carried from 2.6.15.1-backpatch-00058; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00021 (backpatch-spring-framework@f450cf6).
   - cve: CVE-2026-47888
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/a784dbe286beaa70e5a88638b6af7f58f458c07e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47888
@@ -1557,7 +1323,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-messaging
-    note: Carried from 2.6.15.1-backpatch-00059; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00022 (backpatch-spring-framework@66e26d1).
   - cve: CVE-2026-47886
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/baae93f20a23b652170fecf7d9c76e3851a4cd5b
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47886
@@ -1565,7 +1330,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00060; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00023 (backpatch-spring-framework@6659bd6).
   - cve: CVE-2026-59283
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/0d08f8dfaf26eb0a96942ceec7ccc1f2fe1d09dc
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59283
@@ -1573,7 +1337,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00061; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00024 (backpatch-spring-framework@a48343e).
   - cve: CVE-2026-19203
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15503
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-19203
@@ -1582,7 +1345,6 @@ fixes:
     artifacts:
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-client
-    note: Carried from 2.6.15.1-backpatch-00062; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00007 (backpatch-jetty.project@b09ee1a).
   - cve: CVE-2026-76184
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15615
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-76184
@@ -1590,7 +1352,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty:jetty-client
-    note: Carried from 2.6.15.1-backpatch-00063; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00008 (backpatch-jetty.project@a53f39d).
   - cve: CVE-2026-77711
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15630
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77711
@@ -1598,7 +1359,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty:jetty-client
-    note: Carried from 2.6.15.1-backpatch-00064; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00009 (backpatch-jetty.project@879c55f).
   - cve: CVE-2026-18660
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15550
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18660
@@ -1606,7 +1366,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty:jetty-proxy
-    note: Carried from 2.6.15.1-backpatch-00065; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00010 (backpatch-jetty.project@1c09d39).
   - cve: CVE-2026-18661
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15593
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18661
@@ -1614,7 +1373,6 @@ fixes:
     basis: backport
     artifacts:
       - org.eclipse.jetty:jetty-annotations
-    note: Carried from 2.6.15.1-backpatch-00066; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00011 (backpatch-jetty.project@2bb3c2f).
   - cve: CVE-2026-12611
     upstream_fix_url: https://github.com/jetty/jetty.project/pull/15307
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-12611
@@ -1622,7 +1380,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty.http2:http2-common
-    note: Carried from 2.6.15.1-backpatch-00067; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00012 (backpatch-jetty.project@7abc7b8).
   - cve: CVE-2026-19032
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/cc6756b61ed90b6b9227f670e0408d5d9bd48551
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-19032
@@ -1630,7 +1387,6 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00082; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00017 (backpatch-jackson-databind@1b9c0d7).
   - cve: CVE-2026-77310
     upstream_fix_url: https://github.com/advisories/GHSA-vvgp-rfg2-7rr6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77310
@@ -1638,7 +1394,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: "Carried from 2.6.15.1-backpatch-00083; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00018 (backpatch-jackson-databind@145b78e). jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). If your app reads `InetAddress` values that hold a host name, `localhost` included, deserialization fails with `InvalidFormatException` (\"Not a valid IP address string literal\"), which also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. Write IP literals instead, or hold the value as a `String` and call `InetAddress.getByName()` where you use it; `@JsonFormat(shape = JsonFormat.Shape.NUMBER)`, or the same format through `configOverride(InetAddress.class)`, makes Jackson write the numeric form. A `DeserializationProblemHandler` whose `handleWeirdStringValue` returns `InetAddress.getByName(value)` restores the lookup, which brings back the exposure the fix closes for untrusted input."
+    note: "jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). If your app reads `InetAddress` values that hold a host name, `localhost` included, deserialization fails with `InvalidFormatException` (\"Not a valid IP address string literal\"), which also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. Write IP literals instead, or hold the value as a `String` and call `InetAddress.getByName()` where you use it; `@JsonFormat(shape = JsonFormat.Shape.NUMBER)`, or the same format through `configOverride(InetAddress.class)`, makes Jackson write the numeric form. A `DeserializationProblemHandler` whose `handleWeirdStringValue` returns `InetAddress.getByName(value)` restores the lookup, which brings back the exposure the fix closes for untrusted input."
   - cve: CVE-2026-83557
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83557
@@ -1646,7 +1402,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.6.15.1-backpatch-00084; ported onto 2.6.15; fixed at 2.13.5.1-backpatch-00019 (backpatch-jackson-databind@14717e4). With `MapperFeature.BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` enabled, jackson-databind now treats `java.lang.Comparable` as an unsafe polymorphic base type (CVE-2026-83557); the feature is off by default, so only apps that enable it are affected. If such an app has a property declared as `Comparable` with `@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)` or `MINIMAL_CLASS`, reading it fails with `InvalidDefinitionException` ("Configured `PolymorphicTypeValidator` ... denied resolution of all subtypes of base type `java.lang.Comparable`"). Declare the property with a narrower type, switch it to `JsonTypeInfo.Id.NAME` with `@JsonSubTypes`, or configure `polymorphicTypeValidator(...)` with a `BasicPolymorphicTypeValidator` that allows only your subtypes. Turning the feature off brings back the exposure the fix closes.
+    note: With `MapperFeature.BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` enabled, jackson-databind now treats `java.lang.Comparable` as an unsafe polymorphic base type (CVE-2026-83557); the feature is off by default, so only apps that enable it are affected. If such an app has a property declared as `Comparable` with `@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)` or `MINIMAL_CLASS`, reading it fails with `InvalidDefinitionException` ("Configured `PolymorphicTypeValidator` ... denied resolution of all subtypes of base type `java.lang.Comparable`"). Declare the property with a narrower type, switch it to `JsonTypeInfo.Id.NAME` with `@JsonSubTypes`, or configure `polymorphicTypeValidator(...)` with a `BasicPolymorphicTypeValidator` that allows only your subtypes. Turning the feature off brings back the exposure the fix closes.
   - cve: CVE-2026-41852
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/3d47da9746d54775a282717b539924f9e6e39096
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41852
@@ -1654,7 +1410,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-expression
-    note: Carried from 2.6.15.1-backpatch-00085; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00027 (backpatch-spring-framework@17136ed).
   - cve: CVE-2026-41847
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/9d263668d51c4edffed4c867d29064d0a1964e37
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41847
@@ -1662,7 +1417,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-webflux
-    note: Carried from 2.6.15.1-backpatch-00086; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00028 (backpatch-spring-framework@9f0709f).
   - cve: CVE-2026-22745
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/684b1e8a4b3df9589f3e9abb8c09a5e98a47e4b5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22745
@@ -1670,7 +1424,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-core
-    note: Carried from 2.6.15.1-backpatch-00087; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00029 (backpatch-spring-framework@eb01537).
   - cve: CVE-2026-22741
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/e607f1c30fd99e146cdaf186c56d1f1275e3fbc1
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22741
@@ -1679,7 +1432,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00088; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00030 (backpatch-spring-framework@f540bcd).
   - cve: CVE-2026-41841
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/46867fad81dc8a3c9552d96750f5e37b1a4edd75
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41841
@@ -1688,7 +1440,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00089; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00031 (backpatch-spring-framework@ae2308e).
   - cve: CVE-2025-22233
     upstream_fix_url: https://github.com/advisories/GHSA-4wp7-92pw-q264
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22233
@@ -1697,7 +1448,6 @@ fixes:
     artifacts:
       - org.springframework:spring-context
       - org.springframework:spring-core
-    note: Carried from 2.6.15.1-backpatch-00090; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00032 (backpatch-spring-framework@9848fc8).
   - cve: CVE-2024-38820
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/23656aebc6c7d0f9faff1080981eb4d55eff296c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38820
@@ -1706,7 +1456,6 @@ fixes:
     artifacts:
       - org.springframework:spring-context
       - org.springframework:spring-core
-    note: Carried from 2.6.15.1-backpatch-00090; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00032 (backpatch-spring-framework@9848fc8).
   - cve: CVE-2026-49844
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/feadf8eb0b4acb6ddfa4c0ab2bbc6d88b8e12d82
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49844
@@ -1714,7 +1463,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-api
-    note: Carried from 2.6.15.1-backpatch-00091; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00007 (backpatch-logging-log4j2@7277e69).
   - cve: CVE-2025-68161
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/5350d1054cd85d8089c90fb2c107fcf1e1c935c5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-68161
@@ -1722,7 +1470,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: Carried from 2.6.15.1-backpatch-00092; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00008 (backpatch-logging-log4j2@a8563db). A Socket or Syslog appender with `protocol="SSL"` and no `<Ssl>` element now fails to connect with a `NullPointerException` from `SslSocketManager`, as upstream does (apache/logging-log4j2 issue 4026). Such an appender relied on the JVM's default SSL context, for example through `javax.net.ssl.trustStore`. If you configure one, add an `<Ssl>` element with your key store and trust store.
+    note: A Socket or Syslog appender with `protocol="SSL"` and no `<Ssl>` element now fails to connect with a `NullPointerException` from `SslSocketManager`, as upstream does (apache/logging-log4j2 issue 4026). Such an appender relied on the JVM's default SSL context, for example through `javax.net.ssl.trustStore`. If you configure one, add an `<Ssl>` element with your key store and trust store.
   - cve: CVE-2026-34477
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/3b1e54c1784e8e456233caf2eafead9e40848f3e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34477
@@ -1730,7 +1478,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: Carried from 2.6.15.1-backpatch-00093; ported onto 2.6.15; fixed at 2.17.2.1-backpatch-00009 (backpatch-logging-log4j2@be78b4f).
   - cve: CVE-2026-6790
     upstream_fix_url: https://github.com/advisories/GHSA-7p3p-8qv8-m2vh
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6790
@@ -1740,7 +1487,6 @@ fixes:
       - org.eclipse.jetty:jetty-client
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-server
-    note: Carried from 2.6.15.1-backpatch-00094; ported onto 2.6.15; fixed at 9.4.58.v20250814-backpatch-00015 (backpatch-jetty.project@550d593).
   - cve: CVE-2026-41701
     upstream_fix_url: https://github.com/spring-projects/spring-amqp/commit/1beed578185cfc23199ac353470432146e18b8ce
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41701
@@ -1748,7 +1494,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.amqp:spring-rabbit
-    note: Carried from 2.6.15.1-backpatch-00095; ported onto 2.6.15; fixed at 2.4.17.1-backpatch-00001 (backpatch-spring-amqp@9a00b22).
   - cve: CVE-2026-41714
     upstream_fix_url: https://github.com/spring-projects/spring-amqp/commit/690da5c2e614298728a955f52c75039969a6c3c7
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41714
@@ -1756,7 +1501,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.amqp:spring-rabbit
-    note: Carried from 2.6.15.1-backpatch-00096; ported onto 2.6.15; fixed at 2.4.17.1-backpatch-00002 (backpatch-spring-amqp@f35bed4).
   - cve: CVE-2026-39304
     upstream_fix_url: https://github.com/apache/activemq/commit/96526ed1ce38cc9d3480b1d38b1777882d9b33ba
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-39304
@@ -1776,19 +1520,16 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00097; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00001 (backpatch-activemq@94296dd).
   - cve: CVE-2023-46604
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-46604
     not_applicable_rationale: fixed upstream in 5.16.7, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.activemq:activemq-client
-    note: Carried from 2.6.15.1-backpatch-00097; fixed upstream in 5.16.7, which this release pins.
   - cve: CVE-2025-27533
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-27533
     not_applicable_rationale: fixed upstream in 5.16.8, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.activemq:activemq-client
-    note: Carried from 2.6.15.1-backpatch-00097; fixed upstream in 5.16.8, which this release pins.
   - cve: CVE-2026-34197
     upstream_fix_url: https://github.com/advisories/GHSA-rxpj-7qvf-xv32
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34197
@@ -1808,7 +1549,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00098; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00002 (backpatch-activemq@edc0905..e4ff0df).
   - cve: CVE-2026-40466
     upstream_fix_url: https://github.com/apache/activemq/commit/c84899b1906b0318127449b809e9f735acd7788a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40466
@@ -1828,7 +1568,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00098; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00002 (backpatch-activemq@edc0905..e4ff0df).
   - cve: CVE-2026-42588
     upstream_fix_url: https://github.com/advisories/GHSA-hg6c-8mvr-jqc9
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42588
@@ -1848,7 +1587,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00099; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00003 (backpatch-activemq@eccb35d). A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. The JMX denied list does not cover connectors configured in activemq.xml or set on BrokerService directly, as upstream.
+    note: A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. The JMX denied list does not cover connectors configured in activemq.xml or set on BrokerService directly, as upstream.
   - cve: CVE-2026-45505
     upstream_fix_url: https://github.com/advisories/GHSA-v853-w46p-fv2h
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45505
@@ -1868,7 +1607,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00100; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00004 (backpatch-activemq@ff8ae59). A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. Upstream also hardened the default broker, web console and Jolokia configuration files of its distribution in 5.19.7; those files are not in these jars and are not changed here.
+    note: A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. Upstream also hardened the default broker, web console and Jolokia configuration files of its distribution in 5.19.7; those files are not in these jars and are not changed here.
   - cve: CVE-2026-49434
     upstream_fix_url: https://github.com/advisories/GHSA-h5gm-rvw6-2xpx
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49434
@@ -1888,7 +1627,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00101; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00005 (backpatch-activemq@4842a39..ecf804b).
   - cve: CVE-2026-41044
     upstream_fix_url: https://github.com/advisories/GHSA-mr6m-xj7v-3cv3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41044
@@ -1908,7 +1646,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: "Carried from 2.6.15.1-backpatch-00102; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00006 (backpatch-activemq@963ff52). XBeanBrokerFactory now loads broker configuration only from file and classpath URLs by default, as in upstream's fix, so a broker started from an xbean: URL over http or another remote protocol now fails to start."
+    note: "XBeanBrokerFactory now loads broker configuration only from file and classpath URLs by default, as in upstream's fix, so a broker started from an xbean: URL over http or another remote protocol now fails to start."
   - cve: CVE-2026-50734
     upstream_fix_url: https://github.com/advisories/GHSA-7259-vf48-52q3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50734
@@ -1928,7 +1666,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@1e05e04..a2b8567).
   - cve: CVE-2026-33227
     upstream_fix_url: https://github.com/advisories/GHSA-h2h4-5m64-m273
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-33227
@@ -1948,7 +1685,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@e47b34c). Classes that FactoryFinder loads must now be of the type the caller asks for, and STOMP frame translators and web console queue browse views must also be on an allow list, as in upstream's fix. An application with its own frame translator or queue browse view outside the default list now fails to load it. The lists are set with the system properties org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES and org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES.
+    note: Classes that FactoryFinder loads must now be of the type the caller asks for, and STOMP frame translators and web console queue browse views must also be on an allow list, as in upstream's fix. An application with its own frame translator or queue browse view outside the default list now fails to load it. The lists are set with the system properties org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES and org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES.
   - cve: CVE-2026-41043
     upstream_fix_url: https://github.com/apache/activemq/commit/a65f8860dafb50c848127fa95ed00cbd27952f87
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41043
@@ -1968,7 +1705,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@ff50d84..80251e5).
   - cve: CVE-2026-49270
     upstream_fix_url: https://github.com/apache/activemq/commit/038cb1e688c5383e14b455f32448f80bdbd88777
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49270
@@ -1988,7 +1724,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@1d7281b).
   - cve: CVE-2026-53917
     upstream_fix_url: https://github.com/advisories/GHSA-f77w-px59-cqf5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-53917
@@ -2008,7 +1743,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@6b3a9e8..adcd675).
   - cve: CVE-2026-54475
     upstream_fix_url: https://github.com/advisories/GHSA-mhp6-f224-j2c3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54475
@@ -2028,7 +1762,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Carried from 2.6.15.1-backpatch-00103; ported onto 2.6.15; fixed at 5.16.8.1-backpatch-00013 (backpatch-activemq@e7a7680..70ea85f). Temporary queues and topics now refuse a consumer from any connection other than the one that created them, as in upstream 5.19.8. A network bridge without advisories that statically includes temporary queues is refused (InvalidDestinationException) when it subscribes to another connection's temporary queue, so request and reply over such a bridge stops working. Bridges between trusted brokers can set allowTempDestinationStealing="true" on a tempQueue or tempTopic policy entry, which leaves the CVE open for those destinations.
+    note: Temporary queues and topics now refuse a consumer from any connection other than the one that created them, as in upstream 5.19.8. A network bridge without advisories that statically includes temporary queues is refused (InvalidDestinationException) when it subscribes to another connection's temporary queue, so request and reply over such a bridge stops working. Bridges between trusted brokers can set allowTempDestinationStealing="true" on a tempQueue or tempTopic policy entry, which leaves the CVE open for those destinations.
   - cve: CVE-2026-113602
     upstream_fix_url: https://github.com/netplex/json-smart-v2/commit/e0b5afeb3bb4f5f969c233c60e9aeca0a6338d7e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-113602
@@ -2036,7 +1770,6 @@ fixes:
     basis: adapted
     artifacts:
       - net.minidev:json-smart
-    note: Carried from 2.6.15.1-backpatch-00104; ported onto 2.6.15; fixed at 2.4.11.1-backpatch-00001 (backpatch-json-smart@509d5a9).
   - cve: CVE-2024-12798
     upstream_fix_url: https://github.com/advisories/GHSA-pr98-23f8-jwxv
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-12798
@@ -2046,7 +1779,7 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: "Carried from 2.6.15.1-backpatch-00105; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00005 (backpatch-logback@383aaca). Janino-based evaluators are disabled, not deleted as upstream does: the classes stay, so code that names them still links, but a configured Janino evaluator logs an ERROR, never starts, and throws on evaluate. An SMTPAppender configured with such an evaluator therefore sends no mail."
+    note: "Janino-based evaluators are disabled, not deleted as upstream does: the classes stay, so code that names them still links, but a configured Janino evaluator logs an ERROR, never starts, and throws on evaluate. An SMTPAppender configured with such an evaluator therefore sends no mail."
   - cve: CVE-2026-10532
     upstream_fix_url: https://github.com/advisories/GHSA-jhq6-gfmj-v8fx
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-10532
@@ -2054,7 +1787,6 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00106; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00006 (backpatch-logback@2144527).
   - cve: CVE-2026-9828
     upstream_fix_url: https://github.com/advisories/GHSA-p47f-322f-whfh
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-9828
@@ -2064,7 +1796,7 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: Carried from 2.6.15.1-backpatch-00107; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00007 (backpatch-logback@24497ff). Besides upstream's allow-list, this release allows java.util.Collections$SynchronizedMap in logback-classic (its MDC map) and java.util.TreeMap and java.lang.String$CaseInsensitiveComparator in logback-access (request header maps); these additions are ours, since 1.2's own serialized events contain them. Values of other java.lang and java.util types, such as java.util.Date, are now refused.
+    note: Besides upstream's allow-list, this release allows java.util.Collections$SynchronizedMap in logback-classic (its MDC map) and java.util.TreeMap and java.lang.String$CaseInsensitiveComparator in logback-access (request header maps); these additions are ours, since 1.2's own serialized events contain them. Values of other java.lang and java.util types, such as java.util.Date, are now refused.
   - cve: CVE-2026-1225
     upstream_fix_url: https://github.com/qos-ch/logback/commit/d28931f3b9ede954285cd22d44e029142bba52e6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-1225
@@ -2072,7 +1804,6 @@ fixes:
     basis: adapted
     artifacts:
       - ch.qos.logback:logback-core
-    note: Carried from 2.6.15.1-backpatch-00108; ported onto 2.6.15; fixed at 1.2.13.1-backpatch-00008 (backpatch-logback@bd4f812).
   - cve: CVE-2025-41242
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/24e66b63d1d12c45e4af333d6271451083f81e90
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41242
@@ -2081,7 +1812,6 @@ fixes:
     artifacts:
       - org.springframework:spring-core
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00109; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00033 (backpatch-spring-framework@d76e84e).
   - cve: CVE-2026-22737
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/317a1f9909a2394a5a1b03e5e17deb25066fbaf6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22737
@@ -2090,7 +1820,7 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00110; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00034 (backpatch-spring-framework@a043b77). This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
+    note: This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
   - cve: CVE-2026-41843
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/8d51f47357e4830076b9630ffc8bfbb2a2831260
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41843
@@ -2099,7 +1829,7 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: Carried from 2.6.15.1-backpatch-00111; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00035 (backpatch-spring-framework@5096f6b). This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
+    note: This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
   - cve: CVE-2026-41840
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/a58fdeaf3fc1b8edaa3f42a6679df133e318df0e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41840
@@ -2107,7 +1837,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: "Carried from 2.6.15.1-backpatch-00112; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00036 (backpatch-spring-framework@4f13427). Upstream's fix also releases the body tokens of a request with too many parts in DefaultPartHttpMessageReader. That hunk is left out: it relies on windowUntil, which 5.3 does not have, and 5.3's PartGenerator already counts parts on the header token. Upstream's leak-checked tooManyParts test passes on this release without it."
+    note: "Upstream's fix also releases the body tokens of a request with too many parts in DefaultPartHttpMessageReader. That hunk is left out: it relies on windowUntil, which 5.3 does not have, and 5.3's PartGenerator already counts parts on the header token. Upstream's leak-checked tooManyParts test passes on this release without it."
   - cve: CVE-2025-41254
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/c88bfc54c9256e3c07511aa303be2b136c03e0e2
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41254
@@ -2115,7 +1845,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-websocket
-    note: Carried from 2.6.15.1-backpatch-00113; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00037 (backpatch-spring-framework@4a9cd6f).
   - cve: CVE-2026-41839
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/b8ddd2c690fe3f00bb5e3d9f913a37504aab49a0
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41839
@@ -2123,7 +1852,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: Carried from 2.6.15.1-backpatch-00114; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00038 (backpatch-spring-framework@fc9d0a5).
   - cve: CVE-2024-38828
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/fa1f7f6dc7b86d0588dbf90ce9d255de109d0f10
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38828
@@ -2131,7 +1859,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: "Carried from 2.6.15.1-backpatch-00115; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00039 (backpatch-spring-framework@25cf77a). No upstream commit is named for this CVE on 5.3. The fix ported here is upstream commit fa1f7f6dc7, matched by elimination: a refactor that stops ByteArrayHttpMessageConverter from sizing its read buffer from the Content-Length header. Only its ByteArrayHttpMessageConverter change is ported."
+    note: "No upstream commit is named for this CVE on 5.3. The fix ported here is upstream commit fa1f7f6dc7, matched by elimination: a refactor that stops ByteArrayHttpMessageConverter from sizing its read buffer from the Content-Length header. Only its ByteArrayHttpMessageConverter change is ported."
   - cve: CVE-2026-41853
     upstream_fix_url: https://github.com/advisories/GHSA-cjpg-rgq5-fr37
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41853
@@ -2139,7 +1867,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-core
-    note: Carried from 2.6.15.1-backpatch-00116; ported onto 2.6.15; fixed at 5.3.39.1-backpatch-00040 (backpatch-spring-framework@5bf6b0f).
   - cve: CVE-2026-40477
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40477
@@ -2147,7 +1874,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: "Carried from 2.6.15.1-backpatch-00117; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00001 (backpatch-thymeleaf@d7a9d18). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
   - cve: CVE-2026-40477
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40477
@@ -2155,7 +1882,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: "Carried from 2.6.15.1-backpatch-00117; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00001 (backpatch-thymeleaf-spring@0ecb952). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
   - cve: CVE-2026-40478
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40478
@@ -2163,7 +1890,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: "Carried from 2.6.15.1-backpatch-00117; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00001 (backpatch-thymeleaf@d7a9d18). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
   - cve: CVE-2026-40478
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40478
@@ -2171,7 +1898,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: "Carried from 2.6.15.1-backpatch-00117; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00001 (backpatch-thymeleaf-spring@0ecb952). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
   - cve: CVE-2026-41901
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/8af2373885970a7946b738d6f66d1f2a7e4fa799
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41901
@@ -2179,7 +1906,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: Carried from 2.6.15.1-backpatch-00118; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00002 (backpatch-thymeleaf@692cec4). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
+    note: Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
   - cve: CVE-2026-41901
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/8af2373885970a7946b738d6f66d1f2a7e4fa799
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41901
@@ -2187,7 +1914,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: Carried from 2.6.15.1-backpatch-00118; ported onto 2.6.15; fixed at 3.0.15.RELEASE-backpatch-00002 (backpatch-thymeleaf-spring@53e1d66). Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
+    note: Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
   - cve: CVE-2023-1973
     upstream_fix_url: https://github.com/advisories/GHSA-97cq-f4jm-mv8h
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-1973
@@ -2196,7 +1923,6 @@ fixes:
     artifacts:
       - io.undertow:undertow-core
       - io.undertow:undertow-servlet
-    note: Carried from 2.6.15.1-backpatch-00119; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00001 (backpatch-undertow@c5034b2..0663770).
   - cve: CVE-2023-4639
     upstream_fix_url: https://github.com/undertow-io/undertow/commit/ea7ea2525d9acad0fcf8f3dfd4972f91394796ee
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-4639
@@ -2204,7 +1930,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00120; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00002 (backpatch-undertow@3361c74).
   - cve: CVE-2024-1635
     upstream_fix_url: https://github.com/undertow-io/undertow/commit/e824766df3b9d9614eff7700159e3aac5a35a1b8
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-1635
@@ -2212,7 +1937,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00121; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00003 (backpatch-undertow@2280f16..1b364ce).
   - cve: CVE-2024-3884
     upstream_fix_url: https://github.com/advisories/GHSA-6h4f-pj3g-q8fq
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-3884
@@ -2220,7 +1944,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00122; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00004 (backpatch-undertow@713dc52..6b52afd).
   - cve: CVE-2024-4027
     upstream_fix_url: https://github.com/advisories/GHSA-33hj-rcmx-86mv
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-4027
@@ -2228,7 +1951,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00122; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00004 (backpatch-undertow@713dc52..6b52afd).
   - cve: CVE-2024-5971
     upstream_fix_url: https://github.com/undertow-io/undertow/commit/6742d833372cff6f84f307e864c15bb232d15f12
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-5971
@@ -2236,7 +1958,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00123; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00005 (backpatch-undertow@4a45ebd..8154894).
   - cve: CVE-2024-6162
     upstream_fix_url: https://github.com/undertow-io/undertow/commit/a28ac53076e2fa532266d25e0c0b1a01d0e9d2cf
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-6162
@@ -2244,7 +1965,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00124; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00006 (backpatch-undertow@94b97f7..8756842).
   - cve: CVE-2024-7885
     upstream_fix_url: https://github.com/advisories/GHSA-9623-mqmm-5rcf
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-7885
@@ -2252,7 +1972,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00125; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00007 (backpatch-undertow@07001fc..4c402ab).
   - cve: CVE-2025-9784
     upstream_fix_url: https://github.com/advisories/GHSA-95h4-w6j8-2rp8
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-9784
@@ -2260,7 +1979,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00126; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00008 (backpatch-undertow@2fed6a5..4bb5b6e).
   - cve: CVE-2025-12543
     upstream_fix_url: https://github.com/advisories/GHSA-j382-5jj3-vw4j
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-12543
@@ -2268,7 +1986,6 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: Carried from 2.6.15.1-backpatch-00127; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00009 (backpatch-undertow@8e3c7cc..9df702b).
   - cve: CVE-2024-3653
     upstream_fix_url: https://github.com/advisories/GHSA-ch7q-gpff-h9hp
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-3653
@@ -2277,7 +1994,6 @@ fixes:
     artifacts:
       - io.undertow:undertow-core
       - io.undertow:undertow-servlet
-    note: Carried from 2.6.15.1-backpatch-00128; ported onto 2.6.15; fixed at 2.2.28.Final-backpatch-00010 (backpatch-undertow@4a620ec..289a336).
   - cve: CVE-2026-59307
     upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/b856094e796b5cf90221b450298ac09bcde3cf5f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59307
@@ -2285,7 +2001,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.integration:spring-integration-jdbc
-    note: Carried from 2.6.15.1-backpatch-00129; ported onto 2.6.15; fixed at 5.5.20.1-backpatch-00005 (backpatch-spring-integration@a5a9ada..32a23f0).
   - cve: CVE-2026-41710
     upstream_fix_url: https://github.com/spring-attic/spring-retry/commit/6f351edae3d3575fffbde3c0f62fef963dacd152
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41710
@@ -2293,7 +2008,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.retry:spring-retry
-    note: Carried from 2.6.15.1-backpatch-00130; ported onto 2.6.15; fixed at 1.3.4.1-backpatch-00002 (backpatch-spring-retry@5be732d).
   - cve: CVE-2022-1471
     upstream_fix_url: https://github.com/snakeyaml/snakeyaml/commit/2b8d47c8bcfd402e7a682b7b2674e8d0cb25e522
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-1471
@@ -2301,7 +2015,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.yaml:snakeyaml
-    note: Carried from 2.6.15.1-backpatch-00131; ported onto 2.6.15; fixed at 1.33.1-backpatch-00001 (backpatch-snakeyaml@329ace8).
   - cve: CVE-2023-32697
     upstream_fix_url: https://github.com/xerial/sqlite-jdbc/commit/edb4b8adc2447bc04e05b9b908195a4bc7926242
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-32697
@@ -2309,12 +2022,18 @@ fixes:
     basis: adapted
     artifacts:
       - org.xerial:sqlite-jdbc
-    note: New in this release; ported onto 2.6.15; fixed at 3.36.0.3.1-backpatch-00001 (backpatch-sqlite-jdbc@932246d).
+  - cve: CVE-2026-40975
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/f3b8eb0f2cd989dffe5dceefce80bde165328b31
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40975
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/95c0c96
+    basis: backport
+    artifacts:
+      - org.springframework.boot:spring-boot
 tests:
-  commit: 6a2ad9c2089f88d14ab92f4bfb378efea311abc1
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: sqlite-jdbc-3.36.0.3.1-backpatch-00001-tests.zip
-  report_sha256: bc6c6af38f643bbbaf7b1d2833d6e2987755d1088aa7507aa454a50171879ab7
+  commit: 95c0c9669d33dd715e1fa8717cd175c22ce4ca65
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00134 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot:test :spring-boot-project:spring-boot-autoconfigure:test :spring-boot-project:spring-boot:jar :spring-boot-project:spring-boot:sourcesJar --rerun-tasks --continue"
+  runtime: OpenJDK 1.8 (Docker azul/zulu-openjdk:8), Gradle wrapper of the repository
+  report: spring-boot-2.6.15.1-backpatch-00134-tests.zip
+  report_sha256: d0682cdd8ae0296ab8d30e1521a90c0d96960f76c76d54b4d775e8f743642037
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2023-32697 carried by moderne-backpatch-alliance/backpatch-sqlite-jdbc at v3.36.0.3.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: "the full module suites at the tested commit (spring-boot 4124, spring-boot-autoconfigure 3078 tests run), 0 failed, 0 errors, 212 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
