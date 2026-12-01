@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00139
+release: 2.6.15.1-backpatch-00140
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -2064,11 +2064,19 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot
+  - cve: CVE-2024-38807
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/0b24ee857189e139f48826bf2aef10ae8680c11b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-38807
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/6711d3b24cc4~1...12003a79e073
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-loader
+      - org.springframework.boot:spring-boot-loader-tools
 tests:
-  commit: 40c6d4a85ade01fcdd3206e065479b1d0329a52e
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00139 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot:test :spring-boot-project:spring-boot:jar :spring-boot-project:spring-boot:sourcesJar --rerun-tasks --continue"
+  commit: 12003a79e0731e4cea32e2ddfc765181cd2b6393
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00140 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot-tools:spring-boot-loader:test :spring-boot-project:spring-boot-tools:spring-boot-loader-tools:test :spring-boot-project:spring-boot-tools:spring-boot-loader:jar :spring-boot-project:spring-boot-tools:spring-boot-loader:sourcesJar :spring-boot-project:spring-boot-tools:spring-boot-loader-tools:jar :spring-boot-project:spring-boot-tools:spring-boot-loader-tools:sourcesJar --rerun-tasks --continue"
   runtime: OpenJDK 1.8 (Docker azul/zulu-openjdk:8), Gradle wrapper of the repository
-  report: spring-boot-2.6.15.1-backpatch-00139-tests.zip
-  report_sha256: e12c36a3760b0cc951af711ec7c5edda0db4954a0f56b6d7c57b69607b0a394c
+  report: spring-boot-loader-2.6.15.1-backpatch-00140-tests.zip
+  report_sha256: 83f64c34a54d0b5650a418331ff9a24b39622e87a8b5233936f926c17f511f8f
   result: pass
-  note: "the full module suites at the tested commit (spring-boot 4127 tests run), 0 failed, 0 errors, 151 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
+  note: "the full module suites at the tested commit (spring-boot-loader 262, spring-boot-loader-tools 195 tests run), 0 failed, 0 errors, 0 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
