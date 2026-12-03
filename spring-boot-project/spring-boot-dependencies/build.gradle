@@ -31,7 +31,7 @@ bom {
 			]
 		}
 	}
-	library("ActiveMQ", "6.1.8") {
+	library("ActiveMQ", "6.1.8.1-backpatch-00017") {
 		group("org.apache.activemq") {
 			modules = [
 					"activemq-console" {
@@ -69,7 +69,7 @@ bom {
 			releaseNotes("https://github.com/eclipse-ee4j/angus-mail/releases/tag/{version}")
 		}
 	}
-	library("Artemis", "2.40.0") {
+	library("Artemis", "2.40.0.1-backpatch-00002") {
 		group("org.apache.activemq") {
 			bom("artemis-bom") {
 				permit("org.apache.maven.plugin-tools:maven-plugin-annotations")
@@ -245,7 +245,7 @@ bom {
 			releaseNotes("https://commons.apache.org/proper/commons-dbcp/changes-report.html#a{version}")
 		}
 	}
-	library("Commons Lang3", "3.17.0") {
+	library("Commons Lang3", "3.17.0.1-backpatch-00001") {
 		group("org.apache.commons") {
 			modules = [
 				"commons-lang3"
@@ -544,7 +544,7 @@ bom {
 			releaseNotes("https://github.com/hamcrest/JavaHamcrest/releases/tag/v{version}")
 		}
 	}
-	library("Hazelcast", "5.5.0") {
+	library("Hazelcast", "5.5.0.1-backpatch-00002") {
 		group("com.hazelcast") {
 			modules = [
 				"hazelcast",
@@ -1131,7 +1131,7 @@ bom {
 			releaseNotes("https://github.com/json-path/JsonPath/releases/tag/json-path-{version}")
 		}
 	}
-	library("Json-smart", "2.5.2") {
+	library("Json-smart", "2.5.2.1-backpatch-00001") {
 		group("net.minidev") {
 			modules = [
 				"json-smart"
@@ -1756,7 +1756,7 @@ bom {
 			releaseNotes("https://github.com/netty/netty/releases/tag/netty-{version}")
 		}
 	}
-	library("OpenTelemetry", "1.49.0") {
+	library("OpenTelemetry", "1.49.0.1-backpatch-00002") {
 		group("io.opentelemetry") {
 			bom("opentelemetry-bom")
 		}
@@ -1995,7 +1995,7 @@ bom {
 			releaseNotes("https://github.com/r2dbc/r2dbc-spi/releases/tag/v{version}")
 		}
 	}
-	library("Rabbit AMQP Client", "5.25.0") {
+	library("Rabbit AMQP Client", "5.25.0.1-backpatch-00009") {
 		group("com.rabbitmq") {
 			modules = [
 				"amqp-client"
@@ -2279,7 +2279,7 @@ bom {
 			releaseNotes("https://github.com/spring-projects/spring-batch/releases/tag/v{version}")
 		}
 	}
-	library("Spring Data Bom", "2025.0.13") {
+	library("Spring Data Bom", "2025.0.13.1-backpatch-00001") {
 		prohibit {
 			versionRange "[2025.1.0-M1,)"
 			because "it exceeds our baseline"
@@ -2317,7 +2317,7 @@ bom {
 			releaseNotes("https://github.com/spring-projects/spring-framework/releases/tag/v{version}")
 		}
 	}
-	library("Spring GraphQL", "1.4.6") {
+	library("Spring GraphQL", "1.4.6.1-backpatch-00002") {
 		considerSnapshots()
 		group("org.springframework.graphql") {
 			modules = [
@@ -2356,7 +2356,7 @@ bom {
 			releaseNotes("https://github.com/spring-projects/spring-hateoas/releases/tag/{version}")
 		}
 	}
-	library("Spring Integration", "6.5.10") {
+	library("Spring Integration", "6.5.10.1-backpatch-00002") {
 		considerSnapshots()
 		group("org.springframework.integration") {
 			bom("spring-integration-bom")
@@ -2371,7 +2371,7 @@ bom {
 			releaseNotes("https://github.com/spring-projects/spring-integration/releases/tag/v{version}")
 		}
 	}
-	library("Spring Kafka", "3.3.16") {
+	library("Spring Kafka", "3.3.16.1-backpatch-00001") {
 		considerSnapshots()
 		group("org.springframework.kafka") {
 			modules = [
@@ -2452,7 +2452,7 @@ bom {
 			releaseNotes("https://github.com/spring-projects/spring-retry/releases/tag/v{version}")
 		}
 	}
-	library("Spring Security", "6.5.11") {
+	library("Spring Security", "6.5.11.1-backpatch-00001") {
 		considerSnapshots()
 		group("org.springframework.security") {
 			bom("spring-security-bom")
