@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.5.16.1-backpatch-00004
+release: 3.5.16.1-backpatch-00005
 baseline: v3.5.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-53404
@@ -134,11 +134,496 @@ fixes:
     not_applicable_rationale: fixed upstream in 42.7.12, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.postgresql:postgresql
-    note: New in this release; fixed upstream in 42.7.12, which this release pins.
+    note: Carried from 3.5.16.1-backpatch-00004; fixed upstream in 42.7.12, which this release pins.
+  - cve: CVE-2026-47892
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/07cbd482a0006d42eef61cede2b8a125c2b2a748
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47892
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/commit/d6ce555
+    basis: backport
+    artifacts:
+      - org.springframework:spring-webflux
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00001 (backpatch-spring-framework@d6ce555).
+  - cve: CVE-2026-27446
+    upstream_fix_url: https://github.com/apache/activemq-artemis/commit/521e672e4108675806d748158444ce23f9ef76ca
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-27446
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq-artemis/commit/898f6cc
+    basis: backport
+    artifacts:
+      - org.apache.activemq:artemis-server
+    note: New in this release; ported onto 3.5.16; fixed at 2.40.0.1-backpatch-00001 (backpatch-activemq-artemis@898f6cc).
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/5c293d8
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+    note: New in this release; ported onto 3.5.16; fixed at 5.5.0.1-backpatch-00001 (backpatch-hazelcast@5c293d8).
+  - cve: CVE-2026-106121
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/25fad817291feff3195c32620117d295598f8b41
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106121
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/015761c
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00001 (backpatch-rabbitmq-java-client@015761c).
+  - cve: CVE-2025-66168
+    upstream_fix_url: https://github.com/apache/activemq/compare/f6b062fff00df031a2766873a250a9f7f9ca9697~1...9340ccfe44e18ad6bf2278d71ef955ff866a5942
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-66168
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/dcd1330~1...0665cb1
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-mqtt
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
+  - cve: CVE-2026-40046
+    upstream_fix_url: https://github.com/apache/activemq/compare/f6b062fff00df031a2766873a250a9f7f9ca9697~1...9340ccfe44e18ad6bf2278d71ef955ff866a5942
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40046
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/dcd1330~1...0665cb1
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-mqtt
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00001 (backpatch-activemq@dcd1330..0665cb1).
+  - cve: CVE-2026-34197
+    upstream_fix_url: https://github.com/apache/activemq/commit/25b43176617f67feca9d68187a1ef25db65ebc07
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34197
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/6a01925~1...6be7ffd
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00002 (backpatch-activemq@6a01925..6be7ffd).
+  - cve: CVE-2026-50734
+    upstream_fix_url: https://github.com/apache/activemq/commit/e25f9b88898ef7cdfac9e855f4559a1ad0a6da12
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50734
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/e5ede34~1...f64ae52
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-client
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00003 (backpatch-activemq@e5ede34..f64ae52).
+  - cve: CVE-2026-63337
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/2002
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63337
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/2ff5a2b~1...8cabc27
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00002 (backpatch-rabbitmq-java-client@2ff5a2b..8cabc27).
+  - cve: CVE-2025-48924
+    upstream_fix_url: https://github.com/apache/commons-lang/commit/b424803abdb2bec818e4fbcb251ce031c22aca53
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-48924
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-commons-lang/commit/b8c949d
+    basis: adapted
+    artifacts:
+      - org.apache.commons:commons-lang3
+    note: New in this release; ported onto 3.5.16; fixed at 3.17.0.1-backpatch-00001 (backpatch-commons-lang@b8c949d).
+  - cve: CVE-2026-113602
+    upstream_fix_url: https://github.com/netplex/json-smart-v2/commit/e0b5afeb3bb4f5f969c233c60e9aeca0a6338d7e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-113602
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-json-smart/commit/35b02f7
+    basis: adapted
+    artifacts:
+      - net.minidev:json-smart
+    note: New in this release; ported onto 3.5.16; fixed at 2.5.2.1-backpatch-00001 (backpatch-json-smart@35b02f7).
+  - cve: CVE-2026-45292
+    upstream_fix_url: https://github.com/open-telemetry/opentelemetry-java/commit/03837d3c1763bc35464aea1078671e2ef2336a5f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45292
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-opentelemetry-java/compare/d550644~1...0bf0d71
+    basis: adapted
+    artifacts:
+      - io.opentelemetry:opentelemetry-api
+      - io.opentelemetry:opentelemetry-extension-trace-propagators
+    note: New in this release; ported onto 3.5.16; fixed at 1.49.0.1-backpatch-00001 (backpatch-opentelemetry-java@d550644..0bf0d71).
+  - cve: CVE-2026-118259
+    upstream_fix_url: https://github.com/open-telemetry/opentelemetry-java/commit/cc4f5f22aed0d69369941cde8029e73507cf438f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118259
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-opentelemetry-java/commit/87f0887
+    basis: adapted
+    artifacts:
+      - io.opentelemetry:opentelemetry-api
+    note: New in this release; ported onto 3.5.16; fixed at 1.49.0.1-backpatch-00002 (backpatch-opentelemetry-java@87f0887).
+  - cve: CVE-2026-59286
+    upstream_fix_url: https://github.com/spring-projects/spring-graphql/commit/a386b50db854ce54b018413f8c5345d4767b2fad
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59286
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-graphql/commit/9e527af
+    basis: adapted
+    artifacts:
+      - org.springframework.graphql:spring-graphql
+    note: New in this release; ported onto 3.5.16; fixed at 1.4.6.1-backpatch-00001 (backpatch-spring-graphql@9e527af).
+  - cve: CVE-2026-59288
+    upstream_fix_url: https://github.com/spring-projects/spring-graphql/compare/v2.0.5...v2.0.6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59288
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-graphql/commit/405793d
+    basis: adapted
+    artifacts:
+      - org.springframework.graphql:spring-graphql
+    note: New in this release; ported onto 3.5.16; fixed at 1.4.6.1-backpatch-00002 (backpatch-spring-graphql@405793d).
+  - cve: CVE-2026-47864
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/0b9994bb8c674dbf714087dae9c216602d0b8ade
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47864
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/commit/5d53c35
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-http
+    note: New in this release; ported onto 3.5.16; fixed at 6.5.10.1-backpatch-00001 (backpatch-spring-integration@5d53c35).
+  - cve: CVE-2026-59278
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/91b997e19ee60d3fc83b2b9f605f0e27ff262350
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59278
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/fd1cba9
+    basis: adapted
+    artifacts:
+      - org.springframework.kafka:spring-kafka
+    note: New in this release; ported onto 3.5.16; fixed at 3.3.16.1-backpatch-00001 (backpatch-spring-kafka@fd1cba9).
+  - cve: CVE-2026-59324
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/67e8f53f7ddaa29302089c002a869d18e326029d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59324
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/commit/b8b2a07
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-core
+    note: New in this release; ported onto 3.5.16; fixed at 6.5.10.1-backpatch-00002 (backpatch-spring-integration@b8b2a07).
+  - cve: CVE-2026-59270
+    upstream_fix_url: https://github.com/spring-projects/spring-security/commit/59003481740e601dabce06869b85cac4264ea541
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59270
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-security/commit/4ca5818
+    basis: adapted
+    artifacts:
+      - org.springframework.security:spring-security-ldap
+    note: New in this release; ported onto 3.5.16; fixed at 6.5.11.1-backpatch-00001 (backpatch-spring-security@4ca5818).
+  - cve: CVE-2026-39304
+    upstream_fix_url: https://github.com/apache/activemq/commit/32bd50fef1245c81ade070f23e7de1989f754b76
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-39304
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/67a9c72
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-client
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00004 (backpatch-activemq@67a9c72).
+  - cve: CVE-2026-33227
+    upstream_fix_url: https://github.com/apache/activemq/commit/b0ca555966da7b3b2a120b427fc65c6d9fa1b299
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-33227
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/f7c79a6~1...788994e
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-client
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-stomp
+      - org.apache.activemq:activemq-mqtt
+      - org.apache.activemq:activemq-web
+      - org.apache.activemq:activemq-jdbc-store
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00005 (backpatch-activemq@f7c79a6..788994e).
+  - cve: CVE-2026-52760
+    upstream_fix_url: https://github.com/apache/activemq/commit/1cbe5ab1122e299852b821ba33e7abd0cd76f77c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-52760
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/89eac5a
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00006 (backpatch-activemq@89eac5a).
+  - cve: CVE-2026-40466
+    upstream_fix_url: https://github.com/apache/activemq/commit/3b3dc085d02df4298c9fefa8d046e207bc1e23d2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40466
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/365e2b5
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00007 (backpatch-activemq@365e2b5).
+  - cve: CVE-2026-41044
+    upstream_fix_url: https://github.com/apache/activemq/commit/8c929d0a98ab6505aebe5648eeefbc87a754571c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41044
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/c7950a3
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00008 (backpatch-activemq@c7950a3).
+  - cve: CVE-2026-42588
+    upstream_fix_url: https://github.com/apache/activemq/commit/e19cc3e1ed229a0696565151931fd6f95d2ff6da
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42588
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/5ca6719~1...17b77d2
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00009 (backpatch-activemq@5ca6719..17b77d2).
+  - cve: CVE-2026-45505
+    upstream_fix_url: https://github.com/apache/activemq/commit/c1b44af11530496a704aee983e4134cad16700cc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45505
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/d8e788c
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00010 (backpatch-activemq@d8e788c).
+  - cve: CVE-2026-32642
+    upstream_fix_url: https://github.com/apache/activemq-artemis/commit/75f51f0198221355e694c4db31e74a268c963cd6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-32642
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq-artemis/compare/f492049~1...458c6bd
+    basis: backport
+    artifacts:
+      - org.apache.activemq:artemis-openwire-protocol
+      - org.apache.activemq:artemis-jakarta-openwire-protocol
+    note: New in this release; ported onto 3.5.16; fixed at 2.40.0.1-backpatch-00002 (backpatch-activemq-artemis@f492049..458c6bd).
+  - cve: CVE-2026-49434
+    upstream_fix_url: https://github.com/apache/activemq/commit/c53570e25c09519984805465e8642972f948f593
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49434
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/ce7eb2d
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00011 (backpatch-activemq@ce7eb2d).
+  - cve: CVE-2026-49432
+    upstream_fix_url: https://github.com/apache/activemq/commit/713cae920329c4caea016b08300182ec5c6dc99b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49432
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/6de6cc6
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-stomp
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00012 (backpatch-activemq@6de6cc6).
+  - cve: CVE-2026-41043
+    upstream_fix_url: https://github.com/apache/activemq/commit/0982ba45a14b44b58024a277084d3a17fe141be6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41043
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/3ebb992
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-web
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00013 (backpatch-activemq@3ebb992).
+  - cve: CVE-2026-107726
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/compare/17e742200908dfbc16706814e1bc660cea024b12~1...361979da12f18950c24719db832ca6c5e7c0534f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107726
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/7aadffe~1...3a7d9f8
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-spring
+    note: "New in this release; ported onto 3.5.16; fixed at 5.5.0.1-backpatch-00002 (backpatch-hazelcast@7aadffe..3a7d9f8). This patch release adds a configuration API, because upstream fixed CVE-2026-107726 only in 5.7.0 and only together with it: CompactSerializationConfig.setZeroConfigFilter(JavaSerializationFilterConfig), configured as zero-config-filter under compact-serialization in XML, YAML and Spring XML (whitelist and blacklist of class, package and prefix entries, and defaults-disabled), for members and clients. The fix protects without configuration: zero-config (reflective) compact serialization now refuses the JDK packages and a built-in block list of Hazelcast internal classes, and reads data of a refused class as a GenericRecord. The filter is optional; an allow list narrows zero-config compact serialization further, as upstream's advisory recommends. Setting defaults-disabled to true drops the built-in block list of Hazelcast internal classes, and with it the protection; the JDK packages stay refused. hazelcast-spring changes in this release for the new Spring XML element."
+  - cve: CVE-2026-106123
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/daca1875cdb8b8c0acce78f71103b21a05478446
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106123
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/ddd211e~1...bc26751
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00003 (backpatch-rabbitmq-java-client@ddd211e..bc26751).
+  - cve: CVE-2026-63335
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/abd6d60d4e2bfc1a327dc90ab246b2e8aca1f33b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63335
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/58b409b
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00004 (backpatch-rabbitmq-java-client@58b409b).
+  - cve: CVE-2026-69219
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/388209356c6478088efce4d8a07b68e73837a7a0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-69219
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/83282d8
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00005 (backpatch-rabbitmq-java-client@83282d8).
+  - cve: CVE-2026-69220
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/db89e34809fbc6ba4e946615f297f3684ccd0acc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-69220
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/8b3b9d3
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00006 (backpatch-rabbitmq-java-client@8b3b9d3).
+  - cve: CVE-2026-106122
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/b8bd750fa8c90690e859b18d6343b34421309020
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106122
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/1c408e2
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00007 (backpatch-rabbitmq-java-client@1c408e2).
+  - cve: CVE-2026-61634
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/1995
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-61634
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/0e6022e~1...7f3f906
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00008 (backpatch-rabbitmq-java-client@0e6022e..7f3f906).
+  - cve: CVE-2026-63336
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/2001
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63336
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/e047acf~1...62d7ce4
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00009 (backpatch-rabbitmq-java-client@e047acf..62d7ce4).
+  - cve: CVE-2026-53917
+    upstream_fix_url: https://github.com/apache/activemq/commit/562fa8d7648d796c24700a155badf5c933da0323
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-53917
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/287e951~1...12a1886
+    basis: adapted
+    artifacts:
+      - org.apache.activemq:activemq-client
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-amqp
+      - org.apache.activemq:activemq-stomp
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00014 (backpatch-activemq@287e951..12a1886). The activemq-all and activemq-osgi sources jars of this line hold only those modules' own sources; Central's 6.1.8 sources jars bundle every module's sources.
+  - cve: CVE-2026-54475
+    upstream_fix_url: https://github.com/apache/activemq/commit/225dcb649c5994463df12549a3f4eb9f6c509b34
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54475
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/f84f9ad~1...e291cf1
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00015 (backpatch-activemq@f84f9ad..e291cf1).
+  - cve: CVE-2026-47884
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/692dbc9160de3b5de50ccedeee014716d0cedb7b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47884
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/6920989~1...485fe96
+    basis: backport
+    artifacts:
+      - org.springframework:spring-webmvc
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00002 (backpatch-spring-framework@6920989..485fe96).
+  - cve: CVE-2026-49270
+    upstream_fix_url: https://github.com/apache/activemq/commit/4115627f270c8f3f90859a09328529769113d48d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49270
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/compare/322d857~1...0487bbe
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-broker
+      - org.apache.activemq:activemq-all
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-rar
+      - org.apache.activemq:activemq-web-console
+    note: New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00016 (backpatch-activemq@322d857..0487bbe).
+  - cve: CVE-2026-42253
+    upstream_fix_url: https://github.com/apache/activemq/commit/8b5af8dc837463e55a3f5302be75a157425b687c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42253
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-activemq/commit/914fe86
+    basis: backport
+    artifacts:
+      - org.apache.activemq:activemq-web
+      - org.apache.activemq:activemq-osgi
+      - org.apache.activemq:activemq-web-console
+    note: "New in this release; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00017 (backpatch-activemq@914fe86). This release only deprecates MessageServlet for CVE-2026-42253; it does not change what the servlet does. The shipped activemq-web jar still copies every JMS message property into an HTTP response header, as upstream's 6.2.6 jar does. Upstream's fix disables the servlet and its /message/* mapping in its distribution's api web.xml, which is not part of these jars: any application that deploys MessageServlet must remove or disable it in its own web.xml to close the issue."
+  - cve: CVE-2026-47890
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/1994e0ebd07769264c250a4be50281a41ed5444e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47890
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/1763936~1...4f15463
+    basis: backport
+    artifacts:
+      - org.springframework:spring-webmvc
+      - org.springframework:spring-webflux
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00003 (backpatch-spring-framework@1763936..4f15463).
+  - cve: CVE-2026-59313
+    upstream_fix_url: https://spring.io/security/cve-2026-59313
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59313
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/88bfe9b~1...773ff5a
+    basis: adapted
+    artifacts:
+      - org.springframework:spring-web
+      - org.springframework:spring-webmvc
+      - org.springframework:spring-webflux
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00004 (backpatch-spring-framework@88bfe9b..773ff5a).
+  - cve: CVE-2026-47893
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/dadd474d214de7a39d7c025a807e4434c3584832
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47893
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/8472954~1...57179ee
+    basis: backport
+    artifacts:
+      - org.springframework:spring-webflux
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00005 (backpatch-spring-framework@8472954..57179ee).
+  - cve: CVE-2026-47891
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/73f5ddddcd4278580c9c879b2effdac29aa3bff5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47891
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/bef30ee~1...cbe0c29
+    basis: adapted
+    artifacts:
+      - org.springframework:spring-web
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00006 (backpatch-spring-framework@bef30ee..cbe0c29).
+  - cve: CVE-2026-59282
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/d186b381b989da493225b79629ef74ffb02bb3ab
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59282
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/commit/e1bc511
+    basis: backport
+    artifacts:
+      - org.springframework:spring-beans
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00007 (backpatch-spring-framework@e1bc511).
+  - cve: CVE-2026-47886
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/baae93f20a23b652170fecf7d9c76e3851a4cd5b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47886
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/4277223~1...7fac489
+    basis: backport
+    artifacts:
+      - org.springframework:spring-expression
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00008 (backpatch-spring-framework@4277223..7fac489).
+  - cve: CVE-2026-47849
+    upstream_fix_url: https://github.com/spring-projects/spring-data-rest/commit/cb2df4edc19cbb53a6affc6ef72ca1cc9aa2e0ce
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47849
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-rest/commit/921cb85
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-rest-webmvc
+    note: New in this release; ported onto 3.5.16; fixed at 4.5.13.1-backpatch-00001 (backpatch-spring-data-rest@921cb85).
+  - cve: CVE-2026-59283
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/0d08f8dfaf26eb0a96942ceec7ccc1f2fe1d09dc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59283
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/compare/98a0f54~1...3b408fb
+    basis: adapted
+    artifacts:
+      - org.springframework:spring-expression
+    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00009 (backpatch-spring-framework@98a0f54..3b408fb).
 tests:
-  commit: 89defef372d911908d250be22b4e120738ded9bb
+  commit: 38d179729a7bbcc8bca010d7f9a94b399bc9f4f0
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  report: commons-lang3-3.17.0.1-backpatch-00001-tests.zip
+  report_sha256: b115285acff307f010c1114169c0b582848cb26325ba2101b2f8b5c3c4e7dbca
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54291 carried by the upstream release org.postgresql:postgresql 42.7.12, tested by its project
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2025-48924 carried by moderne-backpatch-alliance/backpatch-commons-lang at v3.17.0.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2025-66168 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-106121 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-106122 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00007, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-106123 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-107725 carried by moderne-backpatch-alliance/backpatch-hazelcast at v5.5.0.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-107726 carried by moderne-backpatch-alliance/backpatch-hazelcast at v5.5.0.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-113602 carried by moderne-backpatch-alliance/backpatch-json-smart at v2.5.2.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-118259 carried by moderne-backpatch-alliance/backpatch-opentelemetry-java at v1.49.0.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-27446 carried by moderne-backpatch-alliance/backpatch-activemq-artemis at v2.40.0.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-32642 carried by moderne-backpatch-alliance/backpatch-activemq-artemis at v2.40.0.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-33227 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-34197 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-39304 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-40046 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-40466 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00007, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-41043 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00013, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-41044 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00008, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-42253 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00017, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-42588 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00009, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-45292 carried by moderne-backpatch-alliance/backpatch-opentelemetry-java at v1.49.0.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-45505 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00010, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47849 carried by moderne-backpatch-alliance/backpatch-spring-data-rest at v4.5.13.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47864 carried by moderne-backpatch-alliance/backpatch-spring-integration at v6.5.10.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47884 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47886 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00008, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47890 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47891 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00006, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47892 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-47893 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-49270 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00016, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-49432 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00012, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-49434 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00011, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-50734 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-52760 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00006, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-53917 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00014, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-54475 carried by moderne-backpatch-alliance/backpatch-activemq at v6.1.8.1-backpatch-00015, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59270 carried by moderne-backpatch-alliance/backpatch-spring-security at v6.5.11.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59278 carried by moderne-backpatch-alliance/backpatch-spring-kafka at v3.3.16.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59282 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00007, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59283 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00009, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59286 carried by moderne-backpatch-alliance/backpatch-spring-graphql at v1.4.6.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59288 carried by moderne-backpatch-alliance/backpatch-spring-graphql at v1.4.6.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59313 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-59324 carried by moderne-backpatch-alliance/backpatch-spring-integration at v6.5.10.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-61634 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00008, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-63335 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-63336 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00009, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-63337 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-69219 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran; CVE-2026-69220 carried by moderne-backpatch-alliance/backpatch-rabbitmq-java-client at v5.25.0.1-backpatch-00006, whose .backpatch/patch-evidence.yaml records the tests that ran
