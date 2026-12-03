@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2019 the original author or authors.
+ * Copyright 2012-2023 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,6 +26,7 @@ import java.util.Map.Entry;
 
 import javax.servlet.Servlet;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -62,6 +63,7 @@ import org.springframework.format.Formatter;
 import org.springframework.format.FormatterRegistry;
 import org.springframework.format.datetime.DateFormatter;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.util.ClassUtils;
@@ -83,6 +85,7 @@ import org.springframework.web.filter.RequestContextFilter;
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import org.springframework.web.servlet.LocaleResolver;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.View;
 import org.springframework.web.servlet.ViewResolver;
 import org.springframework.web.servlet.config.annotation.AsyncSupportConfigurer;
@@ -99,6 +102,7 @@ import org.springframework.web.servlet.handler.AbstractUrlHandlerMapping;
 import org.springframework.web.servlet.handler.SimpleUrlHandlerMapping;
 import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 import org.springframework.web.servlet.i18n.FixedLocaleResolver;
+import org.springframework.web.servlet.mvc.Controller;
 import org.springframework.web.servlet.mvc.ParameterizableViewController;
 import org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter;
@@ -295,6 +299,13 @@ public class WebMvcAutoConfiguration {
 		@Bean
 		public WelcomePageHandlerMapping welcomePageHandlerMapping(ResourceProperties resourceProperties) {
 			return new WelcomePageHandlerMapping(resourceProperties.getWelcomePage(),
+					this.mvcProperties.getStaticPathPattern());
+		}
+
+		@Bean
+		public WelcomePageNotAcceptableHandlerMapping welcomePageNotAcceptableHandlerMapping(
+				ResourceProperties resourceProperties) {
+			return new WelcomePageNotAcceptableHandlerMapping(resourceProperties.getWelcomePage(),
 					this.mvcProperties.getStaticPathPattern());
 		}
 
@@ -525,17 +536,53 @@ public class WebMvcAutoConfiguration {
 
 		@Override
 		public Object getHandlerInternal(HttpServletRequest request) throws Exception {
+			return (!isHtmlTextAccepted(request)) ? null : super.getHandlerInternal(request);
+		}
+
+		private boolean isHtmlTextAccepted(HttpServletRequest request) {
 			for (MediaType mediaType : getAcceptedMediaTypes(request)) {
 				if (mediaType.includes(MediaType.TEXT_HTML)) {
-					return super.getHandlerInternal(request);
+					return true;
 				}
 			}
-			return null;
+			return false;
 		}
 
 		private List<MediaType> getAcceptedMediaTypes(HttpServletRequest request) {
 			String acceptHeader = request.getHeader(HttpHeaders.ACCEPT);
 			return MediaType.parseMediaTypes(StringUtils.hasText(acceptHeader) ? acceptHeader : "*/*");
+		}
+
+	}
+
+	/**
+	 * An {@link AbstractUrlHandlerMapping} for an application's welcome page that was
+	 * ultimately not accepted.
+	 */
+	static final class WelcomePageNotAcceptableHandlerMapping extends AbstractUrlHandlerMapping {
+
+		WelcomePageNotAcceptableHandlerMapping(Resource welcomePage, String staticPathPattern) {
+			setOrder(LOWEST_PRECEDENCE - 10); // Before ResourceHandlerRegistry
+			if (welcomePage != null && "/**".equals(staticPathPattern)) {
+				setRootHandler(new Controller() {
+
+					@Override
+					public ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) {
+						return WelcomePageNotAcceptableHandlerMapping.this.handleRequest(request, response);
+					}
+
+				});
+			}
+		}
+
+		private ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) {
+			response.setStatus(HttpStatus.NOT_ACCEPTABLE.value());
+			return null;
+		}
+
+		@Override
+		protected Object getHandlerInternal(HttpServletRequest request) throws Exception {
+			return super.getHandlerInternal(request);
 		}
 
 	}
