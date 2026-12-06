@@ -1364,7 +1364,7 @@ bom {
 			]
 		}
 	}
-	library("MySQL", "8.0.33.1-backpatch-00001") {
+	library("MySQL", "8.0.33.1-backpatch-00002") {
 		group("com.mysql") {
 			modules = [
 				"mysql-connector-j" {
