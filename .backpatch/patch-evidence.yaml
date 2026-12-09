@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.7.18.1-backpatch-00206
+release: 2.7.18.1-backpatch-00207
 baseline: v2.7.18+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -237,6 +237,13 @@ fixes:
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
     note: Carried from 2.7.18.1-backpatch-00004; fixed upstream in 9.0.116, which this release pins.
+  - cve: CVE-2026-73180
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-73180
+    not_applicable_rationale: fixed upstream in 9.0.121, which this release pins; no commit of ours carries the fix
+    artifacts:
+      - org.apache.tomcat.embed:tomcat-embed-core
+      - org.apache.tomcat.embed:tomcat-embed-websocket
+    note: Carried from 2.7.18.1-backpatch-00004; fixed upstream in 9.0.121, which this release pins.
   - cve: CVE-2026-45674
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45674
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
@@ -2852,10 +2859,27 @@ fixes:
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
     note: Carried from 2.7.18.1-backpatch-00205; ported onto 2.7.18; fixed at 5.16.8.1-backpatch-00014 (backpatch-activemq@e7a7680..70ea85f). Temporary queues and topics now refuse a consumer from any connection other than the one that created them, as in upstream 5.19.8. A network bridge without advisories that statically includes temporary queues is refused (InvalidDestinationException) when it subscribes to another connection's temporary queue, so request and reply over such a bridge stops working. Bridges between trusted brokers can set allowTempDestinationStealing="true" on a tempQueue or tempTopic policy entry, which leaves the CVE open for those destinations.
+  - cve: CVE-2023-22102
+    upstream_fix_url: https://github.com/mysql/mysql-connector-j/commit/ff65b322fa1761221489fc74025af6bae1933038
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-22102
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-mysql-connector-j/commit/80a8db5
+    basis: adapted
+    artifacts:
+      - com.mysql:mysql-connector-j
+    note: Carried from 2.7.18.1-backpatch-00206; ported onto 2.7.18; fixed at 8.0.33.1-backpatch-00002 (backpatch-mysql-connector-j@80a8db5). This fix removes the `autoDeserialize` connection property, as upstream did in Connector/J 8.2.0, so `autoDeserialize=true` no longer works. If your application sets `autoDeserialize=true` in its JDBC URL or connection properties and reads Java objects stored in BINARY, VARBINARY or BLOB columns with `ResultSet.getObject`, it now gets the column's bytes as a `byte[]` instead of the deserialized object, also for values that are not serialized objects, which it used to get as a `String`; `getObject(column, type)` with such a class now throws an `SQLException` (`Conversion not supported for type ...`). The property is ignored without an error. To keep storing objects this way, deserialize the bytes in your application with a filter that admits only the classes you expect (`ObjectInputFilter` or `jdk.serialFilter`); deserializing them without such a filter reopens the CVE.
+  - cve: CVE-2026-59281
+    upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/ac0f8be0d821d0a51f02b4ef504755ff35ccd464
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59281
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-framework/commit/9e7fc0c
+    basis: adapted
+    artifacts:
+      - org.springframework:spring-web
+    note: New in this release; ported onto 2.7.18; fixed at 5.3.39.1-backpatch-00041 (backpatch-spring-framework@9e7fc0c).
 tests:
-  commit: 06e4d6a7b4f2f37bd1daa851a41955e3cbf5a0af
+  commit: 4855c2c37e8f17ff736546264f3a151c31575149
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  report: spring-web-5.3.39.1-backpatch-00041-tests.zip
+  report_sha256: af4928d962ac452471b410a96991cb8881375803ffdb3be952def3c71418b710
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-03-mysql-connector-j-8.0: a tooling update of moderne-backpatch-alliance/backpatch-spring-boot at v2.7.18.1-backpatch-00205, whose .backpatch/patch-evidence.yaml says what ran"
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-59281 carried by moderne-backpatch-alliance/backpatch-spring-framework at v5.3.39.1-backpatch-00041, whose .backpatch/patch-evidence.yaml records the tests that ran
