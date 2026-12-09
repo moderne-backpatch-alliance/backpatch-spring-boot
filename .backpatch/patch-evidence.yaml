@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.3.12.RELEASE-backpatch-00001
+baseline: v2.3.12.RELEASE+backpatch.baseline
+fixes:
+  - cve: CVE-2023-20873
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/307f3c339912466e78fcdac648fff95a4edea573
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-20873
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/ddffbe7~1...dcc4daf
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
+    note: New in this release; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00001 (backpatch-spring-boot@ddffbe7..dcc4daf).
+tests:
+  commit: dcc4dafc9f10a139ba06b633c83065274582cde8
+  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-actuator-autoconfigure:test --tests 'org.springframework.boot.actuate.autoconfigure.cloudfoundry.*' --continue (Gradle 6.9 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
+  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
+  report: spring-boot-actuator-autoconfigure-2.3.12.RELEASE-backpatch-00001-tests.zip
+  report_sha256: b3fee06de3e924238d866fcc63c444020f1722cec297e7f574bced39eb5ad55d
+  result: pass
+  note: 124 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
