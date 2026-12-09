@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2019 the original author or authors.
+ * Copyright 2012-2023 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -352,6 +352,34 @@ public class MetricFilterAutoConfigurationTests {
 		verify(context.getBean(GaugeService.class)).submit(eq("response.PUT.test.path"), anyDouble());
 		verify(context.getBean(CounterService.class)).increment(eq("status.200.test.path"));
 		verify(context.getBean(CounterService.class)).increment(eq("status.PUT.200.test.path"));
+		context.close();
+	}
+
+	@Test
+	public void recordsUnknownHttpMethodNameAsUnknownIfConfigured() throws Exception {
+		AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
+		context.register(Config.class, MetricFilterAutoConfiguration.class);
+		EnvironmentTestUtils.addEnvironment(context,
+				"endpoints.metrics.filter.gauge-submissions=merged,per-http-method",
+				"endpoints.metrics.filter.counter-submissions=merged,per-http-method");
+		context.refresh();
+		Filter filter = context.getBean(Filter.class);
+		final MockHttpServletRequest request = new MockHttpServletRequest("TEST", "/test/path");
+		request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, "/test/path");
+		final MockHttpServletResponse response = new MockHttpServletResponse();
+		FilterChain chain = mock(FilterChain.class);
+		willAnswer(new Answer<Object>() {
+			@Override
+			public Object answer(InvocationOnMock invocation) throws Throwable {
+				response.setStatus(200);
+				return null;
+			}
+		}).given(chain).doFilter(request, response);
+		filter.doFilter(request, response, chain);
+		verify(context.getBean(GaugeService.class)).submit(eq("response.test.path"), anyDouble());
+		verify(context.getBean(GaugeService.class)).submit(eq("response.UNKNOWN.test.path"), anyDouble());
+		verify(context.getBean(CounterService.class)).increment(eq("status.200.test.path"));
+		verify(context.getBean(CounterService.class)).increment(eq("status.UNKNOWN.200.test.path"));
 		context.close();
 	}
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2019 the original author or authors.
+ * Copyright 2012-2023 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,6 +34,7 @@ import org.springframework.boot.actuate.metrics.CounterService;
 import org.springframework.boot.actuate.metrics.GaugeService;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.util.StopWatch;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -50,6 +51,8 @@ final class MetricsFilter extends OncePerRequestFilter {
 	private static final int UNDEFINED_HTTP_STATUS = 999;
 
 	private static final String UNKNOWN_PATH_SUFFIX = "/unmapped";
+
+	private static final String UNKNOWN_METHOD = "UNKNOWN";
 
 	private static final Log logger = LogFactory.getLog(MetricsFilter.class);
 
@@ -163,7 +166,7 @@ final class MetricsFilter extends OncePerRequestFilter {
 			String suffix) {
 		String prefix = "";
 		if (submission == MetricsFilterSubmission.PER_HTTP_METHOD) {
-			prefix = request.getMethod() + ".";
+			prefix = determineMethod(request) + ".";
 		}
 		if (this.properties.shouldSubmitToGauge(submission)) {
 			submitToGauge(getKey("response." + prefix + suffix), time);
@@ -171,6 +174,14 @@ final class MetricsFilter extends OncePerRequestFilter {
 		if (this.properties.shouldSubmitToCounter(submission)) {
 			incrementCounter(getKey("status." + prefix + status + suffix));
 		}
+	}
+
+	private String determineMethod(HttpServletRequest request) {
+		HttpMethod httpMethod = HttpMethod.resolve(request.getMethod());
+		if (httpMethod != null) {
+			return httpMethod.name();
+		}
+		return UNKNOWN_METHOD;
 	}
 
 	private String getKey(String string) {
