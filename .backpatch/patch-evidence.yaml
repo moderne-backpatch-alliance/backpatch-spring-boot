@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.5.15.1-backpatch-00001
+baseline: v2.5.15+backpatch.baseline
+fixes:
+  - cve: CVE-2023-34055
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/5490e73922b37a7f0bdde43eb318cb1038b45d60
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34055
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/f980fcf
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator
+    note: New in this release; ported onto 2.5.15; fixed at 2.5.15.1-backpatch-00001 (backpatch-spring-boot@f980fcf).
+tests:
+  commit: f980fcf8cc767a16e104a73220ee057bf383db84
+  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-actuator:test --tests 'org.springframework.boot.actuate.metrics.web.*' --tests 'org.springframework.boot.actuate.endpoint.web.servlet.*' --continue (Gradle 6.9.2 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
+  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
+  report: spring-boot-actuator-2.5.15.1-backpatch-00001-tests.zip
+  report_sha256: 5b3cc98de4693c976a73b1e11b60f5b1d02f55a2f27c2ba2249b6ea5b1f7e446
+  result: pass
+  note: 195 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
