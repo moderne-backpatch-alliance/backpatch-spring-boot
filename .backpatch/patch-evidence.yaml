@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.3.12.RELEASE-backpatch-00003
+release: 2.3.12.RELEASE-backpatch-00004
 baseline: v2.3.12.RELEASE+backpatch.baseline
 fixes:
   - cve: CVE-2023-20873
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-actuator
-    note: New in this release; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00003 (backpatch-spring-boot@8ed6301).
+    note: Carried from 2.3.12.RELEASE-backpatch-00003; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00003 (backpatch-spring-boot@8ed6301).
+  - cve: CVE-2025-22235
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/55f67c9a522647039fd3294dee5cb83f4888160a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22235
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/8936ab5~1...2ed06ad
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
+    note: New in this release; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00004 (backpatch-spring-boot@8936ab5..2ed06ad).
 tests:
-  commit: 8ed6301a680ac760d0444d4750dfe23b80209d6f
-  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-actuator:test --tests 'org.springframework.boot.actuate.metrics.web.*' --tests 'org.springframework.boot.actuate.endpoint.web.servlet.*' --continue (Gradle 6.9 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
+  commit: 2ed06add5a1d485b63dc4d58ea66a50534399f03
+  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-actuator-autoconfigure:test --tests 'org.springframework.boot.actuate.autoconfigure.security.*' --continue (Gradle 6.9 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
-  report: spring-boot-actuator-2.3.12.RELEASE-backpatch-00003-tests.zip
-  report_sha256: 4f8cfecb5ce94312dfdef9105f5834cfd25f6ef64e031e3b78e86b60f9001e7f
+  report: spring-boot-actuator-autoconfigure-2.3.12.RELEASE-backpatch-00004-tests.zip
+  report_sha256: 604159c722ebe49a3ee5bdb896ccd8c59ce24d05abc370b25b8dce0944b3c6bb
   result: pass
-  note: 181 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
+  note: 80 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
