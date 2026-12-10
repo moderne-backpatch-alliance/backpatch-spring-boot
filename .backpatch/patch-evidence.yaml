@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.3.12.RELEASE-backpatch-00005
+release: 2.3.12.RELEASE-backpatch-00006
 baseline: v2.3.12.RELEASE+backpatch.baseline
 fixes:
   - cve: CVE-2023-20873
@@ -42,12 +42,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot-devtools
-    note: New in this release; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00005 (backpatch-spring-boot@2a6e8dc..9b89124).
+    note: Carried from 2.3.12.RELEASE-backpatch-00005; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00005 (backpatch-spring-boot@2a6e8dc..9b89124).
+  - cve: CVE-2026-40973
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/5ceb1a228932e35cc803d1c1fea68f0f984aaa90
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40973
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/f3cdb65~1...40f5f56
+    basis: backport
+    artifacts:
+      - org.springframework.boot:spring-boot
+    note: New in this release; ported onto 2.3.12.RELEASE; fixed at 2.3.12.RELEASE-backpatch-00006 (backpatch-spring-boot@f3cdb65..40f5f56).
 tests:
-  commit: 9b891241451c5043ff1a876e4af817c5b95a7917
-  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-devtools:test --tests 'org.springframework.boot.devtools.remote.*' --continue (Gradle 6.9 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
+  commit: 40f5f5629f07f3b5a2ab86c0bfc7f4dfc63fa855
+  command: ./gradlew --no-daemon :spring-boot-project:spring-boot:test --tests 'org.springframework.boot.system.*' --tests 'org.springframework.boot.web.servlet.server.*' --tests 'org.springframework.boot.web.embedded.*' --continue (Gradle 6.9 wrapper, the run-only build-env patch for repo.spring.io, a fresh java.io.tmpdir per run for the test JVMs; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
-  report: spring-boot-devtools-2.3.12.RELEASE-backpatch-00005-tests.zip
-  report_sha256: c0260a6b826646e0b727683e58318fb61ababdee039dfe1ca31a555518d2c641
+  report: spring-boot-2.3.12.RELEASE-backpatch-00006-tests.zip
+  report_sha256: d64b2338fb3158866b0bd0d1c8bd10574765c82f4abf9943307eafbee4503c5e
   result: pass
-  note: 51 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
+  note: "494 tests at the patch commit, 8 of them skipped by the suite, 8 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#alpnConnectionFactoryHasNullDefaultProtocolToAllowNegotiationToHttp11() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#whenHttp2IsEnabledServerConnectorsHasSslAlpnH2AndHttpConnectionFactories() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#alpnConnectionFactoryHasNullDefaultProtocolToAllowNegotiationToHttp11() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#whenHttp2IsEnabledServerConnectorsHasSslAlpnH2AndHttpConnectionFactories() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#alpnConnectionFactoryHasNullDefaultProtocolToAllowNegotiationToHttp11() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#whenHttp2IsEnabledServerConnectorsHasSslAlpnH2AndHttpConnectionFactories() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#alpnConnectionFactoryHasNullDefaultProtocolToAllowNegotiationToHttp11() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt); org.springframework.boot.web.embedded.jetty.SslServerCustomizerTests#whenHttp2IsEnabledServerConnectorsHasSslAlpnH2AndHttpConnectionFactories() (red at the baseline 2.3.12.RELEASE and at 00006 on this machine (macOS arm64, Zulu 8): No Server ALPNProcessors, the only ALPN processor on the test classpath (jetty-alpn-conscrypt-server) needs a Conscrypt native that conscrypt-openjdk-uber 2.5.2 lacks for osx aarch64; the fix touches ApplicationTemp and the servlet session store, not Jetty SSL/ALPN; evidence-00006-baseline/README.txt). Built and tested on Zulu 8.0.382."
