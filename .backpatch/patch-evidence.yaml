@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.5.15.1-backpatch-00002
+release: 2.5.15.1-backpatch-00003
 baseline: v2.5.15+backpatch.baseline
 fixes:
   - cve: CVE-2023-34055
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-actuator-autoconfigure
-    note: New in this release; ported onto 2.5.15; fixed at 2.5.15.1-backpatch-00002 (backpatch-spring-boot@b483017..2d2f6b6).
+    note: Carried from 2.5.15.1-backpatch-00002; ported onto 2.5.15; fixed at 2.5.15.1-backpatch-00002 (backpatch-spring-boot@b483017..2d2f6b6).
+  - cve: CVE-2026-40972
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/4b0862cc00815a47b22339d7eac7ddc3b6645bd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40972
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/2d387f2~1...c4a41ea
+    basis: backport
+    artifacts:
+      - org.springframework.boot:spring-boot-devtools
+    note: New in this release; ported onto 2.5.15; fixed at 2.5.15.1-backpatch-00003 (backpatch-spring-boot@2d387f2..c4a41ea).
 tests:
-  commit: 2d2f6b6191f24e72cd23b9902d63ddfac3d45d48
-  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-actuator-autoconfigure:test --tests 'org.springframework.boot.actuate.autoconfigure.security.*' --continue (Gradle 6.9.2 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
+  commit: c4a41eaf5c729ecce26c27a2014b12e95fdf0fdd
+  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-devtools:test --tests 'org.springframework.boot.devtools.remote.*' --continue (Gradle 6.9.2 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
-  report: spring-boot-actuator-autoconfigure-2.5.15.1-backpatch-00002-tests.zip
-  report_sha256: bbb40ffec0887d956874af41cc055ce9449a0782ea06ca6eee01117c96dc11e0
+  report: spring-boot-devtools-2.5.15.1-backpatch-00003-tests.zip
+  report_sha256: b23d5c912167c1a4880b6472a02e28cd57ab947a220425993589991e38e7a2e2
   result: pass
-  note: 81 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
+  note: 51 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382.
