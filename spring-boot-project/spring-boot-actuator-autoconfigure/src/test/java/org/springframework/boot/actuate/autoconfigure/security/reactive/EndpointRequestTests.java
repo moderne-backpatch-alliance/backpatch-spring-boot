@@ -37,6 +37,7 @@ import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.mock.http.server.reactive.MockServerHttpRequest;
 import org.springframework.mock.http.server.reactive.MockServerHttpResponse;
 import org.springframework.security.web.server.util.matcher.ServerWebExchangeMatcher;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebHandler;
 import org.springframework.web.server.adapter.HttpWebHandlerAdapter;
@@ -189,6 +190,13 @@ class EndpointRequestTests {
 		ServerWebExchangeMatcher matcher = EndpointRequest.to("baz");
 		assertMatcher(matcher).doesNotMatch("/null");
 		assertMatcher(matcher).doesNotMatch("/null/sub");
+	}
+
+	@Test
+	void toEndpointIdThatIsNotExposedShouldNotBuildANullPatternMatcher() {
+		ServerWebExchangeMatcher matcher = EndpointRequest.to("baz");
+		assertMatcher(matcher).doesNotMatch("/actuator/baz");
+		assertThat(String.valueOf(ReflectionTestUtils.getField(matcher, "delegate"))).doesNotContain("null/**");
 	}
 
 	@Test
