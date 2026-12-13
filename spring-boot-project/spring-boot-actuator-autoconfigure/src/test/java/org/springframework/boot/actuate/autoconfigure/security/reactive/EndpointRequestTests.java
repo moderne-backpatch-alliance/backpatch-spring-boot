@@ -203,6 +203,21 @@ class EndpointRequestTests {
 	}
 
 	@Test
+	void toEndpointIdThatIsNotExposedShouldNotMatchTheNullPath() {
+		// CVE-2025-22235: a disabled or unexposed endpoint has a null path, which must not
+		// become a "null/**" matcher.
+		ServerWebExchangeMatcher matcher = EndpointRequest.to("baz");
+		assertMatcher(matcher).doesNotMatch("/null");
+		assertMatcher(matcher).doesNotMatch("/null/sub");
+	}
+
+	@Test
+	void toEndpointIdThatIsExposedStillMatchesItsPath() {
+		ServerWebExchangeMatcher matcher = EndpointRequest.to("foo");
+		assertMatcher(matcher).matches("/actuator/foo");
+	}
+
+	@Test
 	void noEndpointPathsBeansShouldNeverMatch() {
 		ServerWebExchangeMatcher matcher = EndpointRequest.toAnyEndpoint();
 		assertMatcher(matcher, (PathMappedEndpoints) null).doesNotMatch("/actuator/foo");
