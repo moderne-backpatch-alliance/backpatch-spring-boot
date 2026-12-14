@@ -1,0 +1,20 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.2.12.1-backpatch-00001
+baseline: v3.2.12+backpatch.baseline
+fixes:
+  - cve: CVE-2026-40972
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/4b0862cc00815a47b22339d7eac7ddc3b6645bd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40972
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/cd1df2887b78
+    basis: backport
+    artifacts:
+      - org.springframework.boot:spring-boot-devtools
+tests:
+  commit: cd1df2887b7808f10d3087d7525c137428f4a8d4
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.2.12.1-backpatch-00001 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-devtools:test --rerun :spring-boot-project:spring-boot-devtools:jar :spring-boot-project:spring-boot-devtools:sourcesJar --no-build-cache --continue"
+  runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
+  report: spring-boot-devtools-3.2.12.1-backpatch-00001-tests.zip
+  report_sha256: b8898e9872b5964c82d8132ed204acf4665bcde9e81d404bea6d26d0f659dfcf
+  result: pass
+  note: "the full module suites at the tested commit (spring-boot-devtools 332 tests run), 0 failed, 0 errors, 1 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
