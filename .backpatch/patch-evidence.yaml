@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.3.13.1-backpatch-00004
+release: 3.3.13.1-backpatch-00005
 baseline: v3.3.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-22733
@@ -32,11 +32,18 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot
+  - cve: CVE-2026-41001
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/4218bd76e934e5cf9e3fd3997c67b8a6b0d0c111
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41001
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/69ab37591c24
+    basis: backport
+    artifacts:
+      - org.springframework.boot:spring-boot-autoconfigure
 tests:
-  commit: 41536dc1f7a1ab4d68db26de256ca2f5eaa71e03
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.3.13.1-backpatch-00004 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot:test --rerun :spring-boot-project:spring-boot:jar :spring-boot-project:spring-boot:sourcesJar --no-build-cache --continue"
+  commit: 69ab37591c248f9ab7de723fd5e86edc9a0074af
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.3.13.1-backpatch-00005 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar --no-build-cache --continue"
   runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
-  report: spring-boot-3.3.13.1-backpatch-00004-tests.zip
-  report_sha256: a096b652b22c88ac180847b144115a24ac8349fd8d1cc89c0ae9ccbc73d2305d
+  report: spring-boot-autoconfigure-3.3.13.1-backpatch-00005-tests.zip
+  report_sha256: edcdd9850fd75584f860ae6879f2c08b3f149a18431dcab870e643967065845b
   result: pass
-  note: "the full module suites at the tested commit (spring-boot 4523 tests run), 0 failed, 0 errors, 25 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
+  note: "the full module suites at the tested commit (spring-boot-autoconfigure 3684 tests run), 0 failed, 0 errors, 30 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
