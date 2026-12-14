@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.3.13.1-backpatch-00001
+baseline: v3.3.13+backpatch.baseline
+fixes:
+  - cve: CVE-2026-22733
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/01fbede2b27237616e215fe0df7c294ae47bdd73
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22733
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/e29a701d7107
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
+tests:
+  commit: e29a701d7107876b3fe8f9d73e12595958128074
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.3.13.1-backpatch-00001 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-actuator:test --rerun :spring-boot-project:spring-boot-actuator-autoconfigure:test --rerun :spring-boot-project:spring-boot-actuator:jar :spring-boot-project:spring-boot-actuator:sourcesJar :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --no-build-cache --continue"
+  runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
+  report: spring-boot-actuator-3.3.13.1-backpatch-00001-tests.zip
+  report_sha256: 45d0101346e33caab29d5227193edbef7b4ee9b8d8c5f9e7a901ca71f9687672
+  result: pass
+  note: "the full module suites at the tested commit (spring-boot-actuator 1463, spring-boot-actuator-autoconfigure 1699 tests run), 0 failed, 0 errors, 1 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
