@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.2.12.1-backpatch-00004
+release: 3.2.12.1-backpatch-00005
 baseline: v3.2.12+backpatch.baseline
 fixes:
   - cve: CVE-2026-40972
@@ -31,11 +31,18 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
+  - cve: CVE-2025-22235
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/55f67c9a522647039fd3294dee5cb83f4888160a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-22235
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/compare/75d719e88445~1...195327ba6f89
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
 tests:
-  commit: c54d562266f26cb9410d11d7b3a7d4471cab35ca
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.2.12.1-backpatch-00004 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar --no-build-cache --continue"
+  commit: 195327ba6f895ac235e83ef4c8704157776fec07
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.2.12.1-backpatch-00005 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-actuator-autoconfigure:test --rerun :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --no-build-cache --continue"
   runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
-  report: spring-boot-autoconfigure-3.2.12.1-backpatch-00004-tests.zip
-  report_sha256: 975a5afc7fd22a46b6d1ef9cce8f5200947a3b8e71c05db2e33f56281f79f79f
+  report: spring-boot-actuator-autoconfigure-3.2.12.1-backpatch-00005-tests.zip
+  report_sha256: 3d23d8d0628f84ea1a9d4fa5449eadaaa998ec8086164d2ab21c0599c07e26a3
   result: pass
-  note: "the full module suites at the tested commit (spring-boot-autoconfigure 3604 tests run), 0 failed, 0 errors, 30 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
+  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1624 tests run), 0 failed, 0 errors, 0 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
