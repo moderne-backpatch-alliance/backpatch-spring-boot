@@ -36,6 +36,7 @@ import org.springframework.boot.actuate.endpoint.EndpointId;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.web.PathMappedEndpoints;
 import org.springframework.boot.actuate.endpoint.web.WebServerNamespace;
+import org.springframework.boot.autoconfigure.security.PathPattern;
 import org.springframework.boot.security.servlet.ApplicationContextRequestMatcher;
 import org.springframework.boot.web.context.WebServerApplicationContext;
 import org.springframework.context.ApplicationContext;
@@ -220,7 +221,8 @@ public final class EndpointRequest {
 		protected final List<RequestMatcher> getDelegateMatchers(RequestMatcherFactory requestMatcherFactory,
 				RequestMatcherProvider matcherProvider, Set<String> paths, HttpMethod httpMethod) {
 			return paths.stream()
-				.map((path) -> requestMatcherFactory.antPath(matcherProvider, httpMethod, path, "/**"))
+				.map((path) -> PathPattern.of(path).withoutTrailingSlash() + "/**")
+				.map((pattern) -> requestMatcherFactory.antPath(matcherProvider, httpMethod, pattern))
 				.collect(Collectors.toCollection(ArrayList::new));
 		}
 
@@ -236,7 +238,7 @@ public final class EndpointRequest {
 
 		protected String getLinksPath(WebApplicationContext context, String basePath) {
 			if (StringUtils.hasText(basePath)) {
-				return basePath;
+				return PathPattern.of(basePath).withoutTrailingSlash();
 			}
 			ManagementPortType managementPortType = this.managementPortType;
 			if (managementPortType == null) {

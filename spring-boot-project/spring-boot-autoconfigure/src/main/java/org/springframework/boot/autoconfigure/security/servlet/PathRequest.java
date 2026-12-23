@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.boot.autoconfigure.h2.H2ConsoleProperties;
+import org.springframework.boot.autoconfigure.security.PathPattern;
 import org.springframework.boot.autoconfigure.security.StaticResourceLocation;
 import org.springframework.boot.security.servlet.ApplicationContextRequestMatcher;
 import org.springframework.boot.web.context.WebServerApplicationContext;
@@ -78,8 +79,8 @@ public final class PathRequest {
 
 		@Override
 		protected void initialized(Supplier<H2ConsoleProperties> h2ConsoleProperties) {
-			this.delegate = PathPatternRequestMatcher.withDefaults()
-				.matcher(h2ConsoleProperties.get().getPath() + "/**");
+			String pattern = PathPattern.of(h2ConsoleProperties.get().getPath()).withoutTrailingSlash() + "/**";
+			this.delegate = PathPatternRequestMatcher.withDefaults().matcher(pattern);
 		}
 
 		@Override

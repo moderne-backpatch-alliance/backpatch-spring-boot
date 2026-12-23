@@ -16,9 +16,13 @@
 
 package org.springframework.boot.autoconfigure.security.servlet;
 
+import java.util.function.Consumer;
+
 import jakarta.servlet.http.HttpServletRequest;
 import org.assertj.core.api.AssertDelegateTarget;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import org.springframework.boot.autoconfigure.h2.H2ConsoleProperties;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
@@ -50,6 +54,17 @@ class PathRequestTests {
 		assertMatcher(matcher).doesNotMatch("/js/file.js");
 	}
 
+	@ParameterizedTest
+	@ValueSource(strings = { "/custom", "/custom/" })
+	void toH2ConsoleShouldMatchCustomH2ConsolePath(String consolePath) {
+		RequestMatcher matcher = PathRequest.toH2Console();
+		assertMatcher(matcher, (properties) -> properties.setPath(consolePath)).matches("/custom");
+		assertMatcher(matcher, (properties) -> properties.setPath(consolePath)).matches("/custom/subpath");
+		assertMatcher(matcher, (properties) -> properties.setPath(consolePath)).doesNotMatch("/h2-console");
+		assertMatcher(matcher, (properties) -> properties.setPath(consolePath)).doesNotMatch("/h2-console/subpath");
+		assertMatcher(matcher, (properties) -> properties.setPath(consolePath)).doesNotMatch("/js/file.js");
+	}
+
 	@Test
 	void toH2ConsoleWhenManagementContextShouldNeverMatch() {
 		RequestMatcher matcher = PathRequest.toH2Console();
@@ -59,13 +74,26 @@ class PathRequestTests {
 	}
 
 	private RequestMatcherAssert assertMatcher(RequestMatcher matcher) {
-		return assertMatcher(matcher, null);
+		return assertMatcher(matcher, (String) null);
 	}
 
 	private RequestMatcherAssert assertMatcher(RequestMatcher matcher, String serverNamespace) {
+		return assertMatcher(matcher, serverNamespace, null);
+	}
+
+	private RequestMatcherAssert assertMatcher(RequestMatcher matcher,
+			Consumer<H2ConsoleProperties> consolePropertiesConfigurer) {
+		return assertMatcher(matcher, null, consolePropertiesConfigurer);
+	}
+
+	private RequestMatcherAssert assertMatcher(RequestMatcher matcher, String serverNamespace,
+			Consumer<H2ConsoleProperties> consolePropertiesConfigurer) {
 		TestWebApplicationContext context = new TestWebApplicationContext(serverNamespace);
 		context.registerBean(ServerProperties.class);
 		context.registerBean(H2ConsoleProperties.class);
+		if (consolePropertiesConfigurer != null) {
+			consolePropertiesConfigurer.accept(context.getBean(H2ConsoleProperties.class));
+		}
 		return assertThat(new RequestMatcherAssert(context, matcher));
 	}
 
