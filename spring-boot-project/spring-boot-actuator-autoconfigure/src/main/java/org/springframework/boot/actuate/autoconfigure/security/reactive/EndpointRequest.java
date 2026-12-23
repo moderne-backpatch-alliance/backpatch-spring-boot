@@ -35,6 +35,7 @@ import org.springframework.boot.actuate.autoconfigure.web.server.ManagementPortT
 import org.springframework.boot.actuate.endpoint.EndpointId;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.web.PathMappedEndpoints;
+import org.springframework.boot.autoconfigure.security.PathPattern;
 import org.springframework.boot.security.reactive.ApplicationContextServerWebExchangeMatcher;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.MergedAnnotation;
@@ -244,7 +245,8 @@ public final class EndpointRequest {
 
 		private PathPatternParserServerWebExchangeMatcher getDelegateMatcher(String path) {
 			Assert.notNull(path, "'path' must not be null");
-			return new PathPatternParserServerWebExchangeMatcher(path + "/**");
+			String pattern = PathPattern.of(path).withoutTrailingSlash() + "/**";
+			return new PathPatternParserServerWebExchangeMatcher(pattern);
 		}
 
 		@Override
@@ -299,9 +301,10 @@ public final class EndpointRequest {
 
 		private ServerWebExchangeMatcher createDelegate(WebEndpointProperties properties) {
 			if (StringUtils.hasText(properties.getBasePath())) {
+				PathPattern linksPath = PathPattern.of(properties.getBasePath());
 				return new OrServerWebExchangeMatcher(
-						new PathPatternParserServerWebExchangeMatcher(properties.getBasePath()),
-						new PathPatternParserServerWebExchangeMatcher(properties.getBasePath() + "/"));
+						new PathPatternParserServerWebExchangeMatcher(linksPath.withoutTrailingSlash()),
+						new PathPatternParserServerWebExchangeMatcher(linksPath.withTrailingSlash()));
 			}
 			return EMPTY_MATCHER;
 		}

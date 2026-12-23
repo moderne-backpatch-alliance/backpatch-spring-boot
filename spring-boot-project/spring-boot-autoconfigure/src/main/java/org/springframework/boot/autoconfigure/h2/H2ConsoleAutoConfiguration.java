@@ -60,7 +60,7 @@ public class H2ConsoleAutoConfiguration {
 	@Bean
 	public ServletRegistrationBean<JakartaWebServlet> h2Console(H2ConsoleProperties properties,
 			ObjectProvider<DataSource> dataSource) {
-		String path = properties.getPath();
+		String path = removeTrailingSlashes(properties.getPath());
 		String urlMapping = path + (path.endsWith("/") ? "*" : "/*");
 		ServletRegistrationBean<JakartaWebServlet> registration = new ServletRegistrationBean<>(new JakartaWebServlet(),
 				urlMapping);
@@ -69,6 +69,13 @@ public class H2ConsoleAutoConfiguration {
 			withThreadContextClassLoader(getClass().getClassLoader(), () -> logDataSources(dataSource, path));
 		}
 		return registration;
+	}
+
+	private String removeTrailingSlashes(String path) {
+		while (path.endsWith("/")) {
+			path = path.substring(0, path.length() - 1);
+		}
+		return path;
 	}
 
 	private void withThreadContextClassLoader(ClassLoader classLoader, Runnable action) {
