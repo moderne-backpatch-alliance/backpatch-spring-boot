@@ -36,6 +36,7 @@ import org.springframework.boot.actuate.endpoint.EndpointId;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.web.PathMappedEndpoints;
 import org.springframework.boot.actuate.endpoint.web.WebServerNamespace;
+import org.springframework.boot.autoconfigure.security.PathPattern;
 import org.springframework.boot.security.reactive.ApplicationContextServerWebExchangeMatcher;
 import org.springframework.boot.web.context.WebServerApplicationContext;
 import org.springframework.context.ApplicationContext;
@@ -187,7 +188,8 @@ public final class EndpointRequest {
 
 		private PathPatternParserServerWebExchangeMatcher getDelegateMatcher(String path) {
 			Assert.notNull(path, "'path' must not be null");
-			return new PathPatternParserServerWebExchangeMatcher(path + "/**");
+			String pattern = PathPattern.of(path).withoutTrailingSlash() + "/**";
+			return new PathPatternParserServerWebExchangeMatcher(pattern);
 		}
 
 		@Override
@@ -345,9 +347,10 @@ public final class EndpointRequest {
 		@Override
 		protected ServerWebExchangeMatcher createDelegate(WebEndpointProperties properties) {
 			if (StringUtils.hasText(properties.getBasePath())) {
+				PathPattern linksPath = PathPattern.of(properties.getBasePath());
 				return new OrServerWebExchangeMatcher(
-						new PathPatternParserServerWebExchangeMatcher(properties.getBasePath()),
-						new PathPatternParserServerWebExchangeMatcher(properties.getBasePath() + "/"));
+						new PathPatternParserServerWebExchangeMatcher(linksPath.withoutTrailingSlash()),
+						new PathPatternParserServerWebExchangeMatcher(linksPath.withTrailingSlash()));
 			}
 			return EMPTY_MATCHER;
 		}
@@ -400,6 +403,7 @@ public final class EndpointRequest {
 				.filter(Objects::nonNull)
 				.map(this::getEndpointId)
 				.flatMap((endpointId) -> streamAdditionalPaths(endpoints, endpointId))
+				.map((path) -> PathPattern.of(path).withoutTrailingSlash())
 				.map(PathPatternParserServerWebExchangeMatcher::new)
 				.collect(Collectors.toCollection(ArrayList::new));
 			return (!CollectionUtils.isEmpty(delegateMatchers)) ? new OrServerWebExchangeMatcher(delegateMatchers)
