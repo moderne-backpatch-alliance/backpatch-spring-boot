@@ -35,6 +35,7 @@ import org.springframework.boot.actuate.autoconfigure.web.server.ManagementPortT
 import org.springframework.boot.actuate.endpoint.EndpointId;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.web.PathMappedEndpoints;
+import org.springframework.boot.autoconfigure.security.PathPattern;
 import org.springframework.boot.autoconfigure.security.servlet.RequestMatcherProvider;
 import org.springframework.boot.security.servlet.ApplicationContextRequestMatcher;
 import org.springframework.boot.web.context.WebServerApplicationContext;
@@ -164,8 +165,9 @@ public final class EndpointRequest {
 		protected List<RequestMatcher> getLinksMatchers(RequestMatcherFactory requestMatcherFactory,
 				RequestMatcherProvider matcherProvider, String basePath) {
 			List<RequestMatcher> linksMatchers = new ArrayList<>();
-			linksMatchers.add(requestMatcherFactory.antPath(matcherProvider, basePath));
-			linksMatchers.add(requestMatcherFactory.antPath(matcherProvider, basePath, "/"));
+			String linksPath = PathPattern.of(basePath).withoutTrailingSlash();
+			linksMatchers.add(requestMatcherFactory.antPath(matcherProvider, linksPath));
+			linksMatchers.add(requestMatcherFactory.antPath(matcherProvider, linksPath, "/"));
 			return linksMatchers;
 		}
 
@@ -276,7 +278,8 @@ public final class EndpointRequest {
 
 		private List<RequestMatcher> getDelegateMatchers(RequestMatcherFactory requestMatcherFactory,
 				RequestMatcherProvider matcherProvider, Set<String> paths) {
-			return paths.stream().map((path) -> requestMatcherFactory.antPath(matcherProvider, path, "/**"))
+			return paths.stream().map((path) -> PathPattern.of(path).withoutTrailingSlash() + "/**")
+					.map((pattern) -> requestMatcherFactory.antPath(matcherProvider, pattern))
 					.collect(Collectors.toList());
 		}
 
