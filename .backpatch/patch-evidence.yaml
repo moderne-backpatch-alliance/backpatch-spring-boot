@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.4.13.1-backpatch-00008
+release: 3.4.13.1-backpatch-00009
 baseline: v3.4.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-22731
@@ -60,11 +60,19 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
+  - cve: CVE-2026-59414
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/7681ebe18ace1334adc395d802beed7681237b39
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59414
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/f7a7d7f6a50e
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-autoconfigure
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
 tests:
-  commit: 029ecf760b81c62a0f2f09d3dc58222324e270dd
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.4.13.1-backpatch-00008 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar --no-build-cache --continue"
+  commit: f7a7d7f6a50ed0a69967f99b73c2c899111621fc
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.4.13.1-backpatch-00009 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-actuator-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --no-build-cache --continue"
   runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
-  report: spring-boot-autoconfigure-3.4.13.1-backpatch-00008-tests.zip
-  report_sha256: f2c42c6c653d74e6d062eff2e27bb8b1ebabd2e52d5f9dce4fa2986349a097ce
+  report: spring-boot-autoconfigure-3.4.13.1-backpatch-00009-tests.zip
+  report_sha256: 8c1640024caf1efb65fb29c9ba7ee0e9478725af4dd9c656361707ddb61d8f89
   result: pass
-  note: "the full module suites at the tested commit (spring-boot-autoconfigure 3819 tests run), 0 failed, 0 errors, 34 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
+  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1866, spring-boot-autoconfigure 3827 tests run), 0 failed, 0 errors, 35 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
