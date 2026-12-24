@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.15.1-backpatch-00141
+release: 2.6.15.1-backpatch-00142
 baseline: v2.6.15+backpatch.baseline
 fixes:
   - cve: CVE-2016-1000027
@@ -265,6 +265,12 @@ fixes:
     not_applicable_rationale: fixed upstream in 9.0.101, which this release pins; no commit of ours carries the fix
     artifacts:
       - org.apache.tomcat.embed:tomcat-embed-core
+  - cve: CVE-2026-73180
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-73180
+    not_applicable_rationale: fixed upstream in 9.0.121, which this release pins; no commit of ours carries the fix
+    artifacts:
+      - org.apache.tomcat.embed:tomcat-embed-core
+      - org.apache.tomcat.embed:tomcat-embed-websocket
   - cve: CVE-2026-45674
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45674
     not_applicable_rationale: fixed upstream in 4.1.135.Final, which this release pins; no commit of ours carries the fix
@@ -794,6 +800,7 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
+    note: "Affects you if you read an `InetSocketAddress` from JSON. jackson-databind no longer looks up the host when it deserializes an `InetSocketAddress` (CVE-2026-54514), so every value comes back unresolved, `\"127.0.0.1:8080\"` included. On an unresolved address, `getAddress()` returns null, connecting a `Socket` throws `UnknownHostException` and connecting a `SocketChannel` throws `UnresolvedAddressException`. Resolve the address yourself where you use it: `new InetSocketAddress(addr.getHostString(), addr.getPort())` does the lookup at that point."
   - cve: CVE-2026-54515
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/bc1613c765704703ec7385e314fa8b19448e1ddd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54515
@@ -815,6 +822,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.ws:spring-ws-core
+    note: Affects you if you have WS-Addressing endpoints, such as `@Action` methods, and peers that ask for the reply at another address. These endpoints now check the `wsa:ReplyTo` and `wsa:FaultTo` addresses of a request before they reply (CVE-2026-40999). If a request names a reply address that none of the endpoint mapping's `messageSenders` supports (there are none by default), or an `http` or `https` address on `localhost` or a loopback or private IPv4 address such as `10.0.0.1`, the peer now gets an invalid addressing header fault instead of the reply. Configure `messageSenders` for the schemes you reply to, and have peers use a host name instead of a private address, or start with `-Dspring-ws.addressing.allow-site-local-ipv4=true`, which brings back part of the exposure the fix closes.
   - cve: CVE-2026-40998
     upstream_fix_url: https://github.com/spring-projects/spring-ws/commit/eb8d66c0995d1e1dd5bfcfb657c8c9de21266d97
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40998
@@ -874,6 +882,7 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.ws:spring-ws-security
+    note: Affects you if `Wss4jSecurityInterceptor` validates WS-Security headers that other software writes. `Wss4jSecurityInterceptor` now enforces the WS-I Basic Security Profile when it validates inbound messages (CVE-2026-40994). A request whose headers break one of the profile's rules, for example a `UsernameToken` whose `Password` element has no `Type` attribute, now gets a SOAP fault. Ask the peer to send conformant headers, or set `bspCompliant` to `false` on the interceptor, which brings back the exposure the fix closes.
   - cve: CVE-2026-47892
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/07cbd482a0006d42eef61cede2b8a125c2b2a748
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47892
@@ -1394,7 +1403,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: "jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). If your app reads `InetAddress` values that hold a host name, `localhost` included, deserialization fails with `InvalidFormatException` (\"Not a valid IP address string literal\"), which also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. Write IP literals instead, or hold the value as a `String` and call `InetAddress.getByName()` where you use it; `@JsonFormat(shape = JsonFormat.Shape.NUMBER)`, or the same format through `configOverride(InetAddress.class)`, makes Jackson write the numeric form. A `DeserializationProblemHandler` whose `handleWeirdStringValue` returns `InetAddress.getByName(value)` restores the lookup, which brings back the exposure the fix closes for untrusted input."
+    note: "Affects you if you read an `InetAddress` with a host name from JSON, including JSON that Jackson wrote. jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). For a host name, `localhost` included, deserialization fails with an `InvalidFormatException` (\"Not a valid IP address string literal\"). This also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. To make Jackson write the numeric form, use `@JsonFormat(shape = JsonFormat.Shape.NUMBER)` on the property, or the same format through `configOverride(InetAddress.class)`. To keep accepting host names, hold the value as a `String` and call `InetAddress.getByName()` where you use it. A `DeserializationProblemHandler` whose `handleWeirdStringValue` does that lookup also works, but brings back the exposure the fix closes for untrusted input."
   - cve: CVE-2026-83557
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83557
@@ -1402,7 +1411,6 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: With `MapperFeature.BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` enabled, jackson-databind now treats `java.lang.Comparable` as an unsafe polymorphic base type (CVE-2026-83557); the feature is off by default, so only apps that enable it are affected. If such an app has a property declared as `Comparable` with `@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)` or `MINIMAL_CLASS`, reading it fails with `InvalidDefinitionException` ("Configured `PolymorphicTypeValidator` ... denied resolution of all subtypes of base type `java.lang.Comparable`"). Declare the property with a narrower type, switch it to `JsonTypeInfo.Id.NAME` with `@JsonSubTypes`, or configure `polymorphicTypeValidator(...)` with a `BasicPolymorphicTypeValidator` that allows only your subtypes. Turning the feature off brings back the exposure the fix closes.
   - cve: CVE-2026-41852
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/3d47da9746d54775a282717b539924f9e6e39096
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41852
@@ -1470,7 +1478,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: A Socket or Syslog appender with `protocol="SSL"` and no `<Ssl>` element now fails to connect with a `NullPointerException` from `SslSocketManager`, as upstream does (apache/logging-log4j2 issue 4026). Such an appender relied on the JVM's default SSL context, for example through `javax.net.ssl.trustStore`. If you configure one, add an `<Ssl>` element with your key store and trust store.
+    note: "Affects you if a Socket or Syslog appender has `protocol=\"SSL\"` and no `<Ssl>` element. Such an appender can no longer connect: it fails with a `NullPointerException` from `SslSocketManager` (CVE-2025-68161). It used the JVM's default key store and trust store, for example one set through `javax.net.ssl.trustStore`. Add an empty `<Ssl/>` element to keep using the JVM's defaults, or name your own key store and trust store in it."
   - cve: CVE-2026-34477
     upstream_fix_url: https://github.com/apache/logging-log4j2/commit/3b1e54c1784e8e456233caf2eafead9e40848f3e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34477
@@ -1587,7 +1595,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. The JMX denied list does not cover connectors configured in activemq.xml or set on BrokerService directly, as upstream.
   - cve: CVE-2026-45505
     upstream_fix_url: https://github.com/advisories/GHSA-v853-w46p-fv2h
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45505
@@ -1607,7 +1614,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: A vm:// connection whose brokerConfig names a broker factory scheme, such as vm://localhost?brokerConfig=xbean:activemq.xml, is now refused by default, as in upstream's fix, so an application that starts an embedded broker that way now fails to connect. Upstream also hardened the default broker, web console and Jolokia configuration files of its distribution in 5.19.7; those files are not in these jars and are not changed here.
+    note: Affects you if you connect with a `vm:` URL whose `brokerConfig` names an XBean configuration file. Such a URL can no longer start an embedded broker (CVE-2026-45505). If no broker of that name is running yet, creating the connection now fails with a `JMSException` caused by an `IllegalArgumentException` that names the scheme. Start the broker yourself with `BrokerFactory.createBroker` before you connect to it. Or set the system property `org.apache.activemq.transport.VM_TRANSPORT_FACTORY_SCHEMES_ENABLED` to `broker,properties,xbean` when the JVM starts. That brings back the exposure the fix closes for anyone who can supply a `vm:` URL.
   - cve: CVE-2026-49434
     upstream_fix_url: https://github.com/advisories/GHSA-h5gm-rvw6-2xpx
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49434
@@ -1646,7 +1653,6 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: "XBeanBrokerFactory now loads broker configuration only from file and classpath URLs by default, as in upstream's fix, so a broker started from an xbean: URL over http or another remote protocol now fails to start."
   - cve: CVE-2026-50734
     upstream_fix_url: https://github.com/advisories/GHSA-7259-vf48-52q3
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50734
@@ -1685,7 +1691,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Classes that FactoryFinder loads must now be of the type the caller asks for, and STOMP frame translators and web console queue browse views must also be on an allow list, as in upstream's fix. An application with its own frame translator or queue browse view outside the default list now fails to load it. The lists are set with the system properties org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES and org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES.
+    note: "Affects you if you wrote your own STOMP `FrameTranslator` or your own queue browse view for the web console. The broker now loads STOMP frame translators, and the web console its queue browse views, only from an allow list that holds the built-in classes (CVE-2026-33227). With your own `FrameTranslator`, STOMP messages now silently go through the default translator, with only a debug log line. Your own queue browse view now fails with a `NoSuchViewStyleException`. Set the system property `org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES` or `org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES` to a comma-separated list of class names. Each list replaces its default, so also name the built-in classes you use: `JmsFrameTranslator` and `LegacyFrameTranslator` in `org.apache.activemq.transport.stomp`, and `SimpleMessageRenderer`, `XmlMessageRenderer` and `RssMessageRenderer` in `org.apache.activemq.web.view`, each with its package."
   - cve: CVE-2026-41043
     upstream_fix_url: https://github.com/apache/activemq/commit/a65f8860dafb50c848127fa95ed00cbd27952f87
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41043
@@ -1762,7 +1768,7 @@ fixes:
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
       - org.apache.activemq:apache-activemq
-    note: Temporary queues and topics now refuse a consumer from any connection other than the one that created them, as in upstream 5.19.8. A network bridge without advisories that statically includes temporary queues is refused (InvalidDestinationException) when it subscribes to another connection's temporary queue, so request and reply over such a bridge stops working. Bridges between trusted brokers can set allowTempDestinationStealing="true" on a tempQueue or tempTopic policy entry, which leaves the CVE open for those destinations.
+    note: Affects you if your brokers are linked by a network connector and your clients use temporary queues or topics, for example for replies. The broker now refuses a consumer on a temporary queue or topic that another connection created (CVE-2026-54475). Replies to a temporary queue on another broker can stop arriving. If the `broker` element sets `allowTempAutoCreationOnSend="true"`, the bridge's own subscription can be refused, which stops the network connection and logs `shutdown due to a local error`. If the network connector statically includes temporary queues, creating such a queue or sending a reply to it can fail with an `InvalidDestinationException`. Where every broker and client is trusted, set `allowTempDestinationStealing="true"` on a `tempQueue` or `tempTopic` policy entry, which brings back the exposure the fix closes for those destinations.
   - cve: CVE-2026-113602
     upstream_fix_url: https://github.com/netplex/json-smart-v2/commit/e0b5afeb3bb4f5f969c233c60e9aeca0a6338d7e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-113602
@@ -1779,7 +1785,7 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: "Janino-based evaluators are disabled, not deleted as upstream does: the classes stay, so code that names them still links, but a configured Janino evaluator logs an ERROR, never starts, and throws on evaluate. An SMTPAppender configured with such an evaluator therefore sends no mail."
+    note: Affects you if your Logback configuration has an `<evaluator>` with a Java `<expression>`. Logback no longer runs Janino expressions (CVE-2024-12798). Such an evaluator now logs an error at startup and never matches. An `EvaluatorFilter` that uses it lets every event through, so events you used to drop appear in your logs, and an `SMTPAppender` that uses it sends no mail. Use `LevelFilter`, `ThresholdFilter` or `OnMarkerEvaluator` where they fit. For any other condition, write a class that extends `EventEvaluatorBase` and name it in the `class` attribute of `<evaluator>`.
   - cve: CVE-2026-10532
     upstream_fix_url: https://github.com/advisories/GHSA-jhq6-gfmj-v8fx
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-10532
@@ -1796,7 +1802,6 @@ fixes:
       - ch.qos.logback:logback-core
       - ch.qos.logback:logback-classic
       - ch.qos.logback:logback-access
-    note: Besides upstream's allow-list, this release allows java.util.Collections$SynchronizedMap in logback-classic (its MDC map) and java.util.TreeMap and java.lang.String$CaseInsensitiveComparator in logback-access (request header maps); these additions are ours, since 1.2's own serialized events contain them. Values of other java.lang and java.util types, such as java.util.Date, are now refused.
   - cve: CVE-2026-1225
     upstream_fix_url: https://github.com/qos-ch/logback/commit/d28931f3b9ede954285cd22d44e029142bba52e6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-1225
@@ -1820,7 +1825,7 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
+    note: Affects you if a `ScriptTemplateView` loads a template or script by a name that is a URL, starts with `classpath:`, contains `WEB-INF` or `META-INF`, or points to a parent directory. A `ScriptTemplateView`, in Spring MVC and in WebFlux, no longer loads a template or script by such a name (CVE-2026-22737). One named that way, such as a template under `/WEB-INF/templates/` or a WebJar script under `/META-INF/resources/webjars/`, is no longer found and rendering fails. Add the directory that holds it to `resourceLoaderPath`, for example `classpath:,/WEB-INF/templates/`, and name the template or script relative to that directory. The setting takes a comma-separated list and replaces the default, `classpath:`.
   - cve: CVE-2026-41843
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/8d51f47357e4830076b9630ffc8bfbb2a2831260
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41843
@@ -1829,7 +1834,6 @@ fixes:
     artifacts:
       - org.springframework:spring-webflux
       - org.springframework:spring-webmvc
-    note: This release adds a public abstract class, ResourceHandlerUtils, to org.springframework.web.servlet.resource and to org.springframework.web.reactive.resource. Upstream's fix calls it across packages and 5.3 does not have it. No existing signature changes.
   - cve: CVE-2026-41840
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/a58fdeaf3fc1b8edaa3f42a6679df133e318df0e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41840
@@ -1837,7 +1841,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: "Upstream's fix also releases the body tokens of a request with too many parts in DefaultPartHttpMessageReader. That hunk is left out: it relies on windowUntil, which 5.3 does not have, and 5.3's PartGenerator already counts parts on the header token. Upstream's leak-checked tooManyParts test passes on this release without it."
   - cve: CVE-2025-41254
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/c88bfc54c9256e3c07511aa303be2b136c03e0e2
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-41254
@@ -1859,7 +1862,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework:spring-web
-    note: "No upstream commit is named for this CVE on 5.3. The fix ported here is upstream commit fa1f7f6dc7, matched by elimination: a refactor that stops ByteArrayHttpMessageConverter from sizing its read buffer from the Content-Length header. Only its ByteArrayHttpMessageConverter change is ported."
   - cve: CVE-2026-41853
     upstream_fix_url: https://github.com/advisories/GHSA-cjpg-rgq5-fr37
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41853
@@ -1874,7 +1876,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: Affects you if your templates use a bean, `#ctx`, `#vars`, `#root`, `#this` or `#execInfo` in attributes such as `th:href`, `th:src` or `th:utext`, in expression preprocessing or in the template name of a fragment. Thymeleaf now refuses bean references and the variables `#ctx`, `#vars`, `#root`, `#this` and `#execInfo` in the places where it restricts expressions (CVE-2026-40477). These include `th:utext`, `th:href`, `th:src`, `th:attr`, expression preprocessing and the template name of a fragment. With a bean there, such as `th:href="${@environment.getProperty('cdn.url')}"`, rendering fails with a `TemplateProcessingException`. Put the value in the model in your controller, or assign it on an enclosing element with `th:with="cdn=${@environment.getProperty('cdn.url')}"` and use `${cdn}`.
   - cve: CVE-2026-40477
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40477
@@ -1882,7 +1884,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: Affects you if your templates use a bean, `#ctx`, `#vars`, `#root`, `#this` or `#execInfo` in attributes such as `th:href`, `th:src` or `th:utext`, in expression preprocessing or in the template name of a fragment. Thymeleaf now refuses bean references and the variables `#ctx`, `#vars`, `#root`, `#this` and `#execInfo` in the places where it restricts expressions (CVE-2026-40477). These include `th:utext`, `th:href`, `th:src`, `th:attr`, expression preprocessing and the template name of a fragment. With a bean there, such as `th:href="${@environment.getProperty('cdn.url')}"`, rendering fails with a `TemplateProcessingException`. Put the value in the model in your controller, or assign it on an enclosing element with `th:with="cdn=${@environment.getProperty('cdn.url')}"` and use `${cdn}`.
   - cve: CVE-2026-40478
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40478
@@ -1890,7 +1892,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: Affects you if your templates use a bean, `#ctx`, `#vars`, `#root`, `#this` or `#execInfo` in attributes such as `th:href`, `th:src` or `th:utext`, in expression preprocessing or in the template name of a fragment. Thymeleaf now refuses bean references and the variables `#ctx`, `#vars`, `#root`, `#this` and `#execInfo` in the places where it restricts expressions (CVE-2026-40478). These include `th:utext`, `th:href`, `th:src`, `th:attr`, expression preprocessing and the template name of a fragment. With a bean there, such as `th:href="${@environment.getProperty('cdn.url')}"`, rendering fails with a `TemplateProcessingException`. Put the value in the model in your controller, or assign it on an enclosing element with `th:with="cdn=${@environment.getProperty('cdn.url')}"` and use `${cdn}`.
   - cve: CVE-2026-40478
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/c115713f6d73a4c0e2d83b1fb9e385db4199fb2a
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40478
@@ -1898,7 +1900,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: "Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. As upstream, #ctx, #vars, #root, #this and #execInfo are refused in restricted evaluation, so a template that reads #execInfo in a TEXT-mode th:text now fails (the thymeleaf-tests templates that did are rewritten to HTML mode, as upstream did). Type references to the newly listed packages, all of org.springframework.* among them, are refused in every template mode, not only restricted evaluation; upstream's later allowedClassOverrides is not ported, so there is no way to allow them again."
+    note: Affects you if your templates use a bean, `#ctx`, `#vars`, `#root`, `#this` or `#execInfo` in attributes such as `th:href`, `th:src` or `th:utext`, in expression preprocessing or in the template name of a fragment. Thymeleaf now refuses bean references and the variables `#ctx`, `#vars`, `#root`, `#this` and `#execInfo` in the places where it restricts expressions (CVE-2026-40478). These include `th:utext`, `th:href`, `th:src`, `th:attr`, expression preprocessing and the template name of a fragment. With a bean there, such as `th:href="${@environment.getProperty('cdn.url')}"`, rendering fails with a `TemplateProcessingException`. Put the value in the model in your controller, or assign it on an enclosing element with `th:with="cdn=${@environment.getProperty('cdn.url')}"` and use `${cdn}`.
   - cve: CVE-2026-41901
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/8af2373885970a7946b738d6f66d1f2a7e4fa799
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41901
@@ -1906,7 +1908,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf
-    note: Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
+    note: Affects you if a template uses the `T` operator on a framework or library class, such as Spring's `StringUtils`, or you use thymeleaf-spring5 with a Spring Framework 5.0 release older than 5.0.5. Templates can no longer name a class from a longer list of packages, among them all of `org.springframework.`, `kotlin.`, `scala.` and `org.apache.logging.` (CVE-2026-41901). Where a template names such a class with the `T` operator, in any attribute, rendering fails with "Access is forbidden for type". No option allows these classes again. Compute the value in your controller, or call a utility class of your own that wraps the Spring one. thymeleaf-spring5 now also needs Spring Framework 5.0.5 or later; on an older 5.0 release, evaluating any Spring expression fails.
   - cve: CVE-2026-41901
     upstream_fix_url: https://github.com/thymeleaf/thymeleaf/commit/8af2373885970a7946b738d6f66d1f2a7e4fa799
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41901
@@ -1914,7 +1916,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.thymeleaf:thymeleaf-spring5
-    note: Ships thymeleaf and thymeleaf-spring5 only. thymeleaf-spring3 and thymeleaf-spring4 3.0.15.RELEASE share the affected code and are likely affected; this line does not ship them. Upstream's later repair of this fix is included, because its first form cannot run on 3.0.15. Restricted evaluation in thymeleaf-spring5 now needs Spring Framework 5.0.5 or later.
+    note: Affects you if a template uses the `T` operator on a framework or library class, such as Spring's `StringUtils`, or you use thymeleaf-spring5 with a Spring Framework 5.0 release older than 5.0.5. Templates can no longer name a class from a longer list of packages, among them all of `org.springframework.`, `kotlin.`, `scala.` and `org.apache.logging.` (CVE-2026-41901). Where a template names such a class with the `T` operator, in any attribute, rendering fails with "Access is forbidden for type". No option allows these classes again. Compute the value in your controller, or call a utility class of your own that wraps the Spring one. thymeleaf-spring5 now also needs Spring Framework 5.0.5 or later; on an older 5.0 release, evaluating any Spring expression fails.
   - cve: CVE-2023-1973
     upstream_fix_url: https://github.com/advisories/GHSA-97cq-f4jm-mv8h
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-1973
@@ -2079,11 +2081,19 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-actuator
+  - cve: CVE-2026-59414
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/7681ebe18ace1334adc395d802beed7681237b39
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59414
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/17439b8d1498
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-autoconfigure
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
 tests:
-  commit: 98f75409595717eaefe8c10c9304f7a325caf172
-  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <work>/boot-2.6/suite/boot26-suite.gradle -Dbackpatch.version=2.6.15.1-backpatch-00141 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 -Dbackpatch.gradle.pluginRepo=<work>/bpa-repo :spring-boot-project:spring-boot-actuator:test :spring-boot-project:spring-boot-actuator:jar :spring-boot-project:spring-boot-actuator:sourcesJar --rerun-tasks --continue"
+  commit: 17439b8d1498f8143cd658a7295db5cbea15c108
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=2.6.15.1-backpatch-00142 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=8 :spring-boot-project:spring-boot-actuator-autoconfigure:cleanTest :spring-boot-project:spring-boot-actuator-autoconfigure:test :spring-boot-project:spring-boot-autoconfigure:cleanTest :spring-boot-project:spring-boot-autoconfigure:test :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --no-build-cache --continue"
   runtime: OpenJDK 1.8 (Docker azul/zulu-openjdk:8), Gradle wrapper of the repository
-  report: spring-boot-actuator-2.6.15.1-backpatch-00141-tests.zip
-  report_sha256: 3cf3ad4b92df82f23e5f0b8fa93c2d975b46a28e5dc40440c59fc89133a72a08
+  report: spring-boot-autoconfigure-2.6.15.1-backpatch-00142-tests.zip
+  report_sha256: 510d470881e9a06d86e8679baaf8a0e1f2fb7db32c43892399aebd8335e1617b
   result: pass
-  note: "the full module suites at the tested commit (spring-boot-actuator 1637 tests run), 0 failed, 0 errors, 4 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out by local, uncommitted build edits (<work>/boot-2.6/suite/run-only.patch), and buildSrc resolving our pins from <work>/bpa-repo"
+  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1266, spring-boot-autoconfigure 3088 tests run), 0 failed, 0 errors, 61 skipped; run in Docker azul/zulu-openjdk:8 with -Werror off and the Gradle Enterprise conventions plugin left out, by local build edits the release does not hold; no build scan is published, as only that plugin turned them on"
