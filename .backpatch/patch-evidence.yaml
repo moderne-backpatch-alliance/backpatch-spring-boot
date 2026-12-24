@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.3.13.1-backpatch-00007
+release: 3.3.13.1-backpatch-00008
 baseline: v3.3.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-22733
@@ -11,7 +11,6 @@ fixes:
     artifacts:
       - org.springframework.boot:spring-boot-actuator
       - org.springframework.boot:spring-boot-actuator-autoconfigure
-    note: Carried from 3.3.13.1-backpatch-00001; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00001 (backpatch-spring-boot@e29a701d7107).
   - cve: CVE-2026-40972
     upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/4b0862cc00815a47b22339d7eac7ddc3b6645bd4
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40972
@@ -19,7 +18,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot-devtools
-    note: Carried from 3.3.13.1-backpatch-00002; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00002 (backpatch-spring-boot@26f7cf407a00).
   - cve: CVE-2026-40973
     upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/5ceb1a228932e35cc803d1c1fea68f0f984aaa90
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40973
@@ -27,7 +25,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot
-    note: Carried from 3.3.13.1-backpatch-00003; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00003 (backpatch-spring-boot@97307774a834).
   - cve: CVE-2026-40975
     upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/f3b8eb0f2cd989dffe5dceefce80bde165328b31
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40975
@@ -35,7 +32,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot
-    note: Carried from 3.3.13.1-backpatch-00004; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00004 (backpatch-spring-boot@41536dc1f7a1).
   - cve: CVE-2026-41001
     upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/4218bd76e934e5cf9e3fd3997c67b8a6b0d0c111
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41001
@@ -43,7 +39,6 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
-    note: Carried from 3.3.13.1-backpatch-00005; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00005 (backpatch-spring-boot@69ab37591c24).
   - cve: CVE-2026-40974
     upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/e22083a5684c3c65bcf2a9a90adcdecee6e85d50
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40974
@@ -51,7 +46,6 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
-    note: Carried from 3.3.13.1-backpatch-00006; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00006 (backpatch-spring-boot@af0879d372df).
   - cve: CVE-2026-64607
     upstream_fix_url: https://github.com/apache/httpcomponents-client/commit/55733f4121f7ba26ddf04fe12739d9c15962cb94
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-64607
@@ -59,12 +53,19 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.httpcomponents.client5:httpclient5
-    note: New in this release; ported onto 3.3.13; fixed at 5.3.1.1-backpatch-00001 (backpatch-httpcomponents-client@a34a59a).
+  - cve: CVE-2026-59414
+    upstream_fix_url: https://github.com/spring-projects/spring-boot/commit/7681ebe18ace1334adc395d802beed7681237b39
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59414
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-boot/commit/584a2992dc17
+    basis: adapted
+    artifacts:
+      - org.springframework.boot:spring-boot-autoconfigure
+      - org.springframework.boot:spring-boot-actuator-autoconfigure
 tests:
-  commit: b75e9fc51e7d8389af452fc1e7df489c6f1ef870
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: httpclient5-5.3.1.1-backpatch-00001-tests.zip
-  report_sha256: 46356da6e400d3f69fd43df04938dadcc26dc3c9840fd175da35610dda74b4b9
+  commit: 584a2992dc1731b7183907cbffd50bdcffa84c82
+  command: "./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -I <tools>/boot3-bin/boot3-suite.gradle -I <unit>/noscan.init.gradle -Dbackpatch.version=3.3.13.1-backpatch-00008 -Dbackpatch.repository.url=file://<unused> -Dbackpatch.compile.jdk=17 :spring-boot-project:spring-boot-actuator-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:test --rerun :spring-boot-project:spring-boot-autoconfigure:jar :spring-boot-project:spring-boot-autoconfigure:sourcesJar :spring-boot-project:spring-boot-actuator-autoconfigure:jar :spring-boot-project:spring-boot-actuator-autoconfigure:sourcesJar --no-build-cache --continue"
+  runtime: OpenJDK 17 (Docker azul/zulu-openjdk:17), Gradle wrapper of the repository
+  report: spring-boot-autoconfigure-3.3.13.1-backpatch-00008-tests.zip
+  report_sha256: 5d342ae9a0e18b559ffebc330f7a48860680fc953507387c901634e15b223bcb
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-64607 carried by moderne-backpatch-alliance/backpatch-httpcomponents-client at v5.3.1.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: "the full module suites at the tested commit (spring-boot-actuator-autoconfigure 1714, spring-boot-autoconfigure 3694 tests run), 0 failed, 0 errors, 30 skipped; run in Docker azul/zulu-openjdk:17 with the repository's build unchanged; build scans off by an init script"
