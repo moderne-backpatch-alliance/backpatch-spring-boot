@@ -441,7 +441,7 @@ bom {
 			]
 		}
 	}
-	library("Hazelcast", "5.1.7") {
+	library("Hazelcast", "5.1.7.1-backpatch-00002") {
 		group("com.hazelcast") {
 			modules = [
 				"hazelcast",
