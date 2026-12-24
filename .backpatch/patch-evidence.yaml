@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.5.16.1-backpatch-00006
+release: 3.5.16.1-backpatch-00007
 baseline: v3.5.16+backpatch.baseline
 fixes:
   - cve: CVE-2026-53404
@@ -331,7 +331,7 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00005 (backpatch-activemq@f7c79a6..788994e).
+    note: "Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00005 (backpatch-activemq@f7c79a6..788994e). Affects you if you wrote your own STOMP `FrameTranslator` or your own queue browse view for the web console. The broker now loads STOMP frame translators, and the web console its queue browse views, only from an allow list that holds the built-in classes (CVE-2026-33227). With your own `FrameTranslator`, STOMP messages now silently go through the default translator, with only a debug log line. Your own queue browse view now fails with a `NoSuchViewStyleException`. Set the system property `org.apache.activemq.stomp.FRAME_TRANSLATOR_CLASSES` or `org.apache.activemq.web.view.QUEUE_BROWSE_CLASSES` to a comma-separated list of class names. Each list replaces its default, so also name the built-in classes you use: `JmsFrameTranslator` and `LegacyFrameTranslator` in `org.apache.activemq.transport.stomp`, and `SimpleMessageRenderer`, `XmlMessageRenderer` and `RssMessageRenderer` in `org.apache.activemq.web.view`, each with its package."
   - cve: CVE-2026-52760
     upstream_fix_url: https://github.com/apache/activemq/commit/1cbe5ab1122e299852b821ba33e7abd0cd76f77c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-52760
@@ -387,7 +387,7 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00010 (backpatch-activemq@d8e788c).
+    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00010 (backpatch-activemq@d8e788c). Affects you if you connect with a `vm:` URL whose `brokerConfig` names an XBean configuration file. Such a URL can no longer start an embedded broker (CVE-2026-45505). If no broker of that name is running yet, creating the connection now fails with a `JMSException` caused by an `IllegalArgumentException` that names the scheme. Start the broker yourself with `BrokerFactory.createBroker` before you connect to it. Or set the system property `org.apache.activemq.transport.VM_TRANSPORT_FACTORY_SCHEMES_ENABLED` to `broker,properties,xbean` when the JVM starts. That brings back the exposure the fix closes for anyone who can supply a `vm:` URL.
   - cve: CVE-2026-32642
     upstream_fix_url: https://github.com/apache/activemq-artemis/commit/75f51f0198221355e694c4db31e74a268c963cd6
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-32642
@@ -438,7 +438,7 @@ fixes:
     artifacts:
       - com.hazelcast:hazelcast
       - com.hazelcast:hazelcast-spring
-    note: "Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 5.5.0.1-backpatch-00002 (backpatch-hazelcast@7aadffe..3a7d9f8). This patch release adds a configuration API, because upstream fixed CVE-2026-107726 only in 5.7.0 and only together with it: CompactSerializationConfig.setZeroConfigFilter(JavaSerializationFilterConfig), configured as zero-config-filter under compact-serialization in XML, YAML and Spring XML (whitelist and blacklist of class, package and prefix entries, and defaults-disabled), for members and clients. The fix protects without configuration: zero-config (reflective) compact serialization now refuses the JDK packages and a built-in block list of Hazelcast internal classes, and reads data of a refused class as a GenericRecord. The filter is optional; an allow list narrows zero-config compact serialization further, as upstream's advisory recommends. Setting defaults-disabled to true drops the built-in block list of Hazelcast internal classes, and with it the protection; the JDK packages stay refused. hazelcast-spring changes in this release for the new Spring XML element."
+    note: Carried from 3.5.16.1-backpatch-00005; a superseded fix, ported onto 3.5.16 at 5.5.0.1-backpatch-00002 (backpatch-hazelcast@7aadffe..3a7d9f8). Affects you if only some of your Hazelcast members and clients register a class for compact serialization. A member or client that has not registered a class for compact serialization now reads compact data of that class as a `GenericRecord`, if the class implements `Serializable`, `Portable` or `DataSerializable` (CVE-2026-107726). Those that did not register it no longer get your object. They log a warning that the class "is ineligible for reflective compact serialization", and your code typically fails with a `ClassCastException`. Register the class on every member and client that reads it, with `CompactSerializationConfig.addClass` or `addSerializer`, or under `compact-serialization` in the XML or YAML configuration.
   - cve: CVE-2026-106123
     upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/daca1875cdb8b8c0acce78f71103b21a05478446
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106123
@@ -494,7 +494,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.rabbitmq:amqp-client
-    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00009 (backpatch-rabbitmq-java-client@e047acf..62d7ce4).
+    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 5.25.0.1-backpatch-00009 (backpatch-rabbitmq-java-client@e047acf..62d7ce4). Affects you if you connect to RabbitMQ over TLS. `ConnectionFactory.useSslProtocol()`, `useSslProtocol(String)` and `amqps` URIs used to accept any certificate. They now check it against the JVM's default trust store, and every `useSslProtocol` method and `setSslContextFactory` also check the host name (CVE-2026-63336). If your broker's certificate is self-signed, comes from a private CA or does not name the host, connecting now fails with an `SSLHandshakeException`. Use a certificate that names the host, and pass an `SSLContext` that trusts its issuer to `useSslProtocol(SSLContext)`. If you configure the factory from properties with `ConnectionFactory.load`, the host name is now always checked, also when `ssl.verify.hostname` is `false` or not set, and when the certificate itself is not validated. With Spring Boot, `spring.rabbitmq.ssl.verify-hostname=false` no longer has an effect either. `spring.rabbitmq.ssl.validate-server-certificate=false` still works only with a spring-rabbit release that has its own fix for this CVE. To turn every check off, call `useTlsWithNoVerification()` instead of `useSslProtocol`, and before `setUri`. That brings back the exposure the fix closes.
   - cve: CVE-2026-53917
     upstream_fix_url: https://github.com/apache/activemq/commit/562fa8d7648d796c24700a155badf5c933da0323
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-53917
@@ -509,7 +509,7 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00014 (backpatch-activemq@287e951..12a1886). The activemq-all and activemq-osgi sources jars of this line hold only those modules' own sources; Central's 6.1.8 sources jars bundle every module's sources.
+    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00014 (backpatch-activemq@287e951..12a1886).
   - cve: CVE-2026-54475
     upstream_fix_url: https://github.com/apache/activemq/commit/225dcb649c5994463df12549a3f4eb9f6c509b34
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54475
@@ -521,7 +521,7 @@ fixes:
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-rar
       - org.apache.activemq:activemq-web-console
-    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00015 (backpatch-activemq@f84f9ad..e291cf1).
+    note: Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00015 (backpatch-activemq@f84f9ad..e291cf1). Affects you if your brokers are linked by a network connector and your clients use temporary queues or topics, for example for replies. The broker now refuses a consumer on a temporary queue or topic that another connection created (CVE-2026-54475). Replies to a temporary queue on another broker can stop arriving. If the `broker` element sets `allowTempAutoCreationOnSend="true"`, the bridge's own subscription can be refused, which stops the network connection and logs `shutdown due to a local error`. If the network connector statically includes temporary queues, creating such a queue or sending a reply to it can fail with an `InvalidDestinationException`. Where every broker and client is trusted, set `allowTempDestinationStealing="true"` on a `tempQueue` or `tempTopic` policy entry, which brings back the exposure the fix closes for those destinations.
   - cve: CVE-2026-47884
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/692dbc9160de3b5de50ccedeee014716d0cedb7b
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47884
@@ -551,7 +551,7 @@ fixes:
       - org.apache.activemq:activemq-web
       - org.apache.activemq:activemq-osgi
       - org.apache.activemq:activemq-web-console
-    note: "Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00017 (backpatch-activemq@914fe86). This release only deprecates MessageServlet for CVE-2026-42253; it does not change what the servlet does. The shipped activemq-web jar still copies every JMS message property into an HTTP response header, as upstream's 6.2.6 jar does. Upstream's fix disables the servlet and its /message/* mapping in its distribution's api web.xml, which is not part of these jars: any application that deploys MessageServlet must remove or disable it in its own web.xml to close the issue."
+    note: "Carried from 3.5.16.1-backpatch-00005; ported onto 3.5.16; fixed at 6.1.8.1-backpatch-00017 (backpatch-activemq@914fe86). Affects you if you run the `api` web application of an ActiveMQ distribution, or a `web.xml` of yours declares `org.apache.activemq.web.MessageServlet`. This release does not close CVE-2026-42253 by itself: you have to disable `org.apache.activemq.web.MessageServlet`. It is the REST endpoint that sends and receives messages over HTTP, and it still copies every property of a message it returns into an HTTP response header. Remove its `servlet` and `servlet-mapping` entries. In a distribution they are in the `api` web application, with the path `/message/*`. Clients that use the endpoint then get a 404 and have to use a messaging protocol such as STOMP instead."
   - cve: CVE-2026-47890
     upstream_fix_url: https://github.com/spring-projects/spring-framework/commit/1994e0ebd07769264c250a4be50281a41ed5444e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47890
@@ -626,12 +626,21 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework:spring-messaging
-    note: New in this release; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00010 (backpatch-spring-framework@24ba608..c2d3506).
+    note: Carried from 3.5.16.1-backpatch-00006; ported onto 3.5.16; fixed at 6.2.19.1-backpatch-00010 (backpatch-spring-framework@24ba608..c2d3506).
+  - cve: CVE-2026-107726
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/compare/17e742200908dfbc16706814e1bc660cea024b12~1...361979da12f18950c24719db832ca6c5e7c0534f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107726
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/7ae318a
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-spring
+    note: New in this release; ported onto 3.5.16; fixed at 5.5.0.1-backpatch-00003 (backpatch-hazelcast@7ae318a). Affects you if only some of your Hazelcast members and clients register a class for compact serialization. A member or client that has not registered a class for compact serialization now reads compact data of that class as a `GenericRecord`, if the class implements `Serializable`, `Portable` or `DataSerializable` (CVE-2026-107726). Those that did not register it no longer get your object. They log a warning that the class "is ineligible for reflective compact serialization", and your code typically fails with a `ClassCastException`. Register the class on every member and client that reads it, with `CompactSerializationConfig.addClass` or `addSerializer`, or under `compact-serialization` in the XML or YAML configuration.
 tests:
-  commit: 5dc427db3db2acb989e319f40c58d189bec30d05
+  commit: 46aec0c410f72d06a001be1aeed116ea1104b268
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-messaging-6.2.19.1-backpatch-00010-tests.zip
-  report_sha256: 5735e522cc9b4a23d4b6ee8bffad199400ce5d1b70a01d3d0f37319c51487817
+  report: hazelcast-5.5.0.1-backpatch-00003-tests.zip
+  report_sha256: 1156a509ee49bd02255fc6e181fa76f72cd8808168f78c74f53f72fce331950d
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-47888 carried by moderne-backpatch-alliance/backpatch-spring-framework at v6.2.19.1-backpatch-00010, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-107726 carried by moderne-backpatch-alliance/backpatch-hazelcast at v5.5.0.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
