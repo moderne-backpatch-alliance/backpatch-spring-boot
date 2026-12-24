@@ -730,7 +730,7 @@ bom {
 			]
 		}
 	}
-	library("Json-smart", "2.5.1") {
+	library("Json-smart", "2.5.2.1-backpatch-00001") {
 		group("net.minidev") {
 			modules = [
 				"json-smart"
@@ -765,7 +765,7 @@ bom {
 			]
 		}
 	}
-	library("Kafka", "3.6.2") {
+	library("Kafka", "3.6.2.1-backpatch-00006") {
 		group("org.apache.kafka") {
 			modules = [
 				"connect",
@@ -858,7 +858,7 @@ bom {
 			]
 		}
 	}
-	library("Logback", "1.4.14") {
+	library("Logback", "1.4.14.1-backpatch-00001") {
 		group("ch.qos.logback") {
 			modules = [
 				"logback-access",
@@ -1562,7 +1562,7 @@ bom {
 			]
 		}
 	}
-	library("Spring AMQP", "3.1.8") {
+	library("Spring AMQP", "3.1.12.1-backpatch-00002") {
 		considerSnapshots()
 		group("org.springframework.amqp") {
 			imports = [
@@ -1586,7 +1586,7 @@ bom {
 			]
 		}
 	}
-	library("Spring Data Bom", "2023.1.12") {
+	library("Spring Data Bom", "2023.1.12.1-backpatch-00004") {
 		considerSnapshots()
 		calendarName = "Spring Data Release"
 		group("org.springframework.data") {
@@ -1638,7 +1638,7 @@ bom {
 			]
 		}
 	}
-	library("Spring LDAP", "3.2.8") {
+	library("Spring LDAP", "3.2.16.1-backpatch-00001") {
 		considerSnapshots()
 		group("org.springframework.ldap") {
 			modules = [
@@ -1673,7 +1673,7 @@ bom {
 			]
 		}
 	}
-	library("Spring Security", "6.2.8") {
+	library("Spring Security", "6.2.8.1-backpatch-00005") {
 		considerSnapshots()
 		group("org.springframework.security") {
 			imports = [
@@ -1693,7 +1693,7 @@ bom {
 			]
 		}
 	}
-	library("Spring WS", "4.0.11") {
+	library("Spring WS", "4.0.17.1-backpatch-00008") {
 		considerSnapshots()
 		group("org.springframework.ws") {
 			imports = [
@@ -1809,7 +1809,7 @@ bom {
 			]
 		}
 	}
-	library("XmlUnit2", "2.9.1") {
+	library("XmlUnit2", "2.9.1.1-backpatch-00002") {
 		group("org.xmlunit") {
 			modules = [
 				"xmlunit-assertj",
