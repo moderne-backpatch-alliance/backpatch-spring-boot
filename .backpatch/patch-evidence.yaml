@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.4.13.1-backpatch-00001
+release: 2.4.13.1-backpatch-00002
 baseline: v2.4.13+backpatch.baseline
 fixes:
   - cve: CVE-2023-20883
@@ -10,12 +10,11 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.boot:spring-boot-autoconfigure
-    note: New in this release; ported onto 2.4.13; fixed at 2.4.13.1-backpatch-00001 (backpatch-spring-boot@f284835).
+    note: Carried from 2.4.13.1-backpatch-00001; ported onto 2.4.13; fixed at 2.4.13.1-backpatch-00001 (backpatch-spring-boot@f284835).
 tests:
-  commit: f284835a3502f635df80c0146811926208420549
-  command: ./gradlew --no-daemon :spring-boot-project:spring-boot-autoconfigure:test --tests 'org.springframework.boot.autoconfigure.web.servlet.*' --continue (Gradle 6.9.1 wrapper, the run-only build-env patch for repo.spring.io; the report decides)
-  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
-  report: spring-boot-autoconfigure-2.4.13.1-backpatch-00001-tests.zip
-  report_sha256: e841db334e18b5b0feeb48a65d16e6ff65d612bd347ad5bdc175621acb13a0dd
+  commit: ed526943dbafbc9f8d9185a9fc6da71c34672f7a
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: 302 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-25-spring-boot-2.4: a tooling update of moderne-backpatch-alliance/backpatch-spring-boot at v2.4.13.1-backpatch-00001, whose .backpatch/patch-evidence.yaml says what ran"
